@@ -28,7 +28,7 @@ Parameters for functions are always passed through the stack. The return value i
 
 The machine distinguishes three kinds of function calls:
 
-### Calls to funtions within the same script (SCMD_CALL)
+### Calls to functions within the same script (SCMD_CALL)
 
 * Save program counter to the callstack array
 * Set program counter to the entry of the called function
