@@ -61,7 +61,7 @@ Dynamic script objects are represented through "handles". A handle is assigned w
 Opcodes for dynamic objects are somewhat unintuitively named. The "pointer" part of their name has to be understand as an AGS object pointer in the scope of the scripting language and not a C/C++ pointer.
 
 * SCMD_MEMWRITEPTR  47    // m[MAR] = reg1 (adjust ptr addr)
-* SCMD_MEMREADPTR   48    // reg1 = m[MAR] (adjust ptr addr)
+* SCMD_MEMREADPTR   48    // reg1 = m[MAR] \(adjust ptr addr)
 * SCMD_MEMZEROPTR   49    // m[MAR] = 0    (blank ptr)
 * SCMD_MEMINITPTR   50    // m[MAR] = reg1 (but don't free old one)
 * SCMD_MEMZEROPTRND 69    // m[MAR] = 0    (blank ptr, no dispose if = ax)
