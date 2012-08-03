@@ -1,14 +1,10 @@
 Script objects are used when game entities have to be registered for being referable from script. They do support reference counting so that if there's still existing reference in the script, script object won't be destroyed and could be referenced without causing error.
 
 ## Registering entities for script
-When an engine variable has to be referenced directly from script, it is registered via `ccAddExternalSymbol()` function (similar to engine functions).
-
-When the script reference to game entity requires extended handling, it is instead registered via `ccRegisterManagedObject()` function. In such cases when that is impossible or unwanted to allow script refer to the entity directly by address, a simple auxiliary struct is used, that holds entity's ID; that struct is registered in script system instead of entity object.
+Script object is registered via `ccRegisterManagedObject()` function. In such cases when that is impossible or unwanted to allow script refer to the entity directly by address, a simple auxiliary struct is used, that holds entity's ID; that struct is registered in script system instead of entity object.
 
 For example, for Character entities `CharacterInfo` objects are registered themselves.
 Opposite to that, it is not always correct to reference `InventoryItemInfo` directly, since amount of inventory being held by character is not represented by instances of `InventoryItemInfo` class. Therefore objects of `ScriptInvItem` that hold inventory IDs are registered instead.
-
-When the "object" function is called from the script, a pointer to registered object is passed as the first parameter (one may think of it as of 'this' pointer, although the usage of one is sometimes different).
 
 ## Dynamic objects
 When the object is registered for script via `ccRegisterManagedObject()` function it is accompanied by a pointer to Dynamic Object. This object is used to further manage the registered script object.
