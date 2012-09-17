@@ -54,6 +54,19 @@ The machine distinguishes three kinds of function calls:
 
 Static variables are accessed through C pointer values directly in the code.
 
+The opcodes for accessing an imported variable are:
+* Write variable address (SCMD_LITTOREG) into SREG_MAR register
+* Note, that this address is subsituted by actual object address during runtime script initialization
+* Optionally add (SCMD_ADD) offset to SREG_MAR (only of offset is greater than zero)
+
+The opcodes for accessing a global variable are:
+* Write global data offset (SCMD_LITTOREG) into SREG_MAR register
+* Note, that this address is subsituted by actual global data address during runtime script initialization
+
+Then, it is one of the following:
+* Writing to variable (SCMD_MEMWRITEPTR, value copied from SREG_AX),
+* Reading variable (SCMD_MEMREADPTR, value copied to SREG_AX),
+* Store the variable address (SCMD_REGTOREG, address copied to SREG_AX)
 
 ## Accessing dynamic script objects
 
