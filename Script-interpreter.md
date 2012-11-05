@@ -91,3 +91,6 @@ Opcodes for dynamic objects are somewhat unintuitively named. The "pointer" part
 * SCMD_MEMZEROPTRND 69    // m[MAR] = 0    (blank ptr, no dispose if = ax)
 
 
+## Persisting script states
+
+Only the "globaldata" block for each script module and the global script is persisted in save games. This means neither the register contents nor the stack is stored, implying that a savegame cannot be created while a script runs but only at the end of a game frame.
