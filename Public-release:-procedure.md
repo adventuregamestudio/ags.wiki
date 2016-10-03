@@ -77,4 +77,4 @@ There are two things you can do to emphasize the beta state of the released buil
   * If using new non-code material from other contributors (game templates, icons, libraries etc) add them to "Credits" article.
 6. Double-check that IS_BETA_VERSION in AGS.Types.Version class of the Editor is "false".
 7. Do not forget to increase the build (fourth) number in version one last time.
-8. Create new git tag at the last commit belonging to this version development (e.g. "v3.4.5.12") and mark it as "release".
+8. Create new git tag at the last commit belonging to this version development (e.g. "v3.4.5.12") and mark it as "release" on GitHub page.
