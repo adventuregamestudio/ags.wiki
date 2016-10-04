@@ -41,6 +41,8 @@ The further development, unrelated to this release, can be continued in master b
 
 In the end, release-X.X.X branch should be merged back into master, carrying over the released state, where applicable. Of course it is allowed to merge it to master several times if release preparation took longer than expected, and you want to have those fixes in master immediately.
 
+**IMPORANT NOTE:** release branch should **NOT** be deleted. It should be kept to apply patches on it if such need arises.
+
 ### Adjusting version-related constants in the code
 
 There are number of constants in the Editor and Engine code that may have connection to the release version in their names, such as those that define data format variant, script API version, etc.
@@ -78,3 +80,4 @@ There are two things you can do to emphasize the beta state of the released buil
 6. Double-check that IS_BETA_VERSION in AGS.Types.Version class of the Editor is "false".
 7. Do not forget to increase the build (fourth) number in version one last time.
 8. Create new git tag at the last commit belonging to this version development (e.g. "v3.4.5.12") and mark it as "release" on GitHub page.
+9. Merge release branch to master. Do **NOT** delete release branch.
