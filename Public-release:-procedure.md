@@ -7,28 +7,28 @@ The time of the next release may be determined by two reasons:
 * There is already an abundance of changes that could be interesting for end-user (new functionality, bug fixes, improvements);
 * A notable amount of time has passed and there are *any* notable changes; the period of time can be predetermined (e.g. 4-6 months).
 
-**NOTE:** code cleaning and refactoring is only then counts towards release decision when it noticeably improves program performance.
+**NOTE:** code cleaning and refactoring might only influence the release decision when it noticeably improves the program performance.
 
 ## Release preparation procedure
 
-1. Determine version number for this release.
+1. Determine the version number for this release.
 2. Fork the release branch to work on finalizing the release.
-3. Adjust named constants in code for the chosen version number.
-4. Make beta release for the public testing and gathering opinions.
-5. Apply fixes and minor improvements to reach stable and usable program state.
+3. Adjust named constants in the code for the chosen version number.
+4. Make a beta release for public testing and gathering opinions.
+5. Apply fixes and minor improvements to reach a stable and usable program state.
 6. When ready, make final release.
 
-### Determining version number
+### Determining the version number
 
-New version number is determined depending on quality and quantity of changes new version contains. There are no strict formula here, but in general if there are major features that add absolutely new functionality, then it is considered "major" release, and version should be equal to previous public release version with major (second) number incremented, and minor (third) and build (fourth) numbers reset, for example:
+The new version number is determined depending on the quality and quantity of changes this new version contains. There is no strict formula here, but in general, if there are major features that add absolutely new functionality, then it is considered a "major" release, and the version should be equal to a previous public release version with major (second) number incremented, and minor (third) and build (fourth) numbers reset, for example:
 
 > 3.4.5.10 -> 3.5.0.0
 
-If there are only minor changes, or simply fixes, the it is considered "minor" release, and version should be equal to previous release version with minor (third) number incremented, and build (fourth) numbers reset, for example:
+If there are only minor changes, or just fixes, then the version is considered a "minor" release, and the version number should be equal to a previous release version with minor (third) number incremented, and build (fourth) number reset, for example:
 
 > 3.4.5.10 -> 3.4.6.0
 
-**IMPORTANT:** if the new minor version was already in use during the development, serving to indicate WIP builds, and it was decided that upcoming public release is going to be minor one, then **same minor version is kept** and only *build number is incremented* once more to distinct first public beta release from the latest development build, for example:
+**IMPORTANT:** if the new minor version was already in use during the development, serving to indicate WIP builds, and it was decided that the upcoming public release is going to be a minor one, then the **same minor version is kept** and only the *build number is incremented* once more to distinct the first public beta release from the latest development build, for example:
 
 > 3.4.5.10 (alpha) -> 3.4.5.11 (beta 1)
 
