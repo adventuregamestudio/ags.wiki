@@ -78,7 +78,7 @@ But ofcourse this also allows to perform additional processing. You do not have 
 
 That said, at the moment of writing this post *we have the control system in place*, but most of these control methods are *stubs which still use unsafe direct memory access*. It is of utmost importance that the proper solution is implemented, which would let developers to modify engine data types and variables without restriction. That should take medium amount of time and effort to complete this task.
 
-All this is only important for previously existing types and variables that were exposed in script API. New script types do not have to support those methods. It is *highly advised* to **not** export raw variables and arrays in script directly, but use properties and function to get and set them instead.
+All this is only important for previously existing types and variables that were exposed in script API. New script types do not have to support those methods. It is *highly advised* to **not** export raw variables and arrays in script directly, but declare properties and functions to work with them instead.
 
 
 ### Engine memory exposed to plugins
