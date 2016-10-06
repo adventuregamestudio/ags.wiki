@@ -1,9 +1,9 @@
 ## Designating a public release
 
 Current project convention is that no particular version number is planned ahead.
-Instead, when the changes are pushed to master branch, an effort is made to keep the branch in semi-releasable state. That is - regardless whether these changes complete certain feature, or only part of it, they should be self-sufficient in terms of implementation, i.e. already work on their own.
+Instead, when the changes are pushed to master branch, an effort is made to keep the branch in semi-releasable state. This means, all changes should be self-sufficient in terms of implementation and already work on their own, regardless whether these changes complete a certain feature, or only part of it.
 
-The time of next release may be determined by two reasons:
+The time of the next release may be determined by two reasons:
 * There is already an abundance of changes that could be interesting for end-user (new functionality, bug fixes, improvements);
 * A notable amount of time has passed and there are *any* notable changes; the period of time can be predetermined (e.g. 4-6 months).
 
