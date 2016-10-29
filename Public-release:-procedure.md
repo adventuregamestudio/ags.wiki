@@ -59,6 +59,8 @@ Along with this enumeration, the following related macros also must be checked i
 
 where XXX is the number of the WIP version you had during development.
 
+After doing so you should also adjust AGS.Types.Settings.DEFAULT_SCRIPT_API constant, setting it equal to the latest API version.
+
 ### Marking beta and release candidates
 
 There are two things you can do to emphasize the beta state of the released build.
