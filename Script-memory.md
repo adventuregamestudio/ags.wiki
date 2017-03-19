@@ -15,11 +15,15 @@ There are four kinds of memory storages created by the interpreter:
 
 Static memory consists of arrays allocated one per each script module. Their sizes are always fixed.
 
+This array of data is implemented as **ccInstance::globaldata**.
+
 Currently AGS leaves no indication on actual value types nor sizes for objects written in this memory, only the addresses of their first byte (aka variable's offset). In theory it is may be possible to deduce the size of an object by comparing addresses of adjanced variables, but such method is not 100% failproof. Besides, even if the size is known, there is no way to tell the actual type of data.
 For this reason this memory is "unmanaged" one. The only safe checks we can do are: ensure that memory is accessed at correct offset (certain variable address), and that memory is not being read beyond the end of array.
 
 The script module, when loaded, can export particular variables of its static memory. This is done by registering a new entry in the symbol imports table, with a variable's memory address.
 Since the script unit has to be existing for its export to stay valid, such variables may only be used when both exporter and user scripts are loaded at the same time. For that reason room scripts cannot use variables of each other.
+
+All the global variables registered for the module are stored as **ccInstance::globalvars** map.
 
 Static memory can be accessed for reading and writing at any time, assuming script module is loaded.
 
@@ -29,6 +33,8 @@ The contents of static memory of every script, that has been loaded at least onc
 
 Each execution thread of the interpreter has its own set of registers, but their meaning and purpose is always the same. This is a small array of integer variables, which are being used as a short-term storage for interim values when executing a script instruction.
 
+They are implemented as **ccInstance::registers** array.
+
 Their contents are never written to savedgame.
 
 ## Function stack
@@ -36,6 +42,8 @@ Their contents are never written to savedgame.
 Each execution thread of the interpreter has its own function stack.
 
 Stack's maximal capacity is limited, but the limit is rather arbitrary, and may be changed if necessary.
+
+In code stack is implemented as **ccInstance::stack**, and auxiliary **ccInstance::stackdata** array for allocating larger objects (of unmanaged user types).
 
 Following data is pushed to stack:
 * Function local variables;
@@ -51,6 +59,8 @@ Stack is never written to savedgame, which (among other things) implies that a s
 ## Managed object pool
 
 All the real game objects, created either at game start or by script's command, are kept in the managed object pool. This pool is a map, where the key is an integer value called "handle" and value is an object pointer. Manipulating managed objects in script is always done via handles, not real memory pointers or offsets, as opposed to global and local script variables. This makes these objects better protected from misuse. Along with that managed objects can describe themselves, telling information on their types, and sometimes contents.
+
+In code managed pool is implemented as **ManagedObjectPool** class and the only global object of its type.
 
 Managed objects are reference-counted. Whenever a handle is assigned to "reference" variable in script, the reference counter is incremented. Whenever such reference is lost for any reason (e.g. different reference assigned, or variable is deleted from memory), counter is decremented. When counter is 0, managed object is destroyed.
 
