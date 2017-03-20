@@ -115,6 +115,9 @@ For parameters:
 |73|SCMD_NEWUSEROBJECT|RA|`reg1 = new userobj(arg2)`|Creates new managed object of user type, which is arg2 bytes in size (save in reg1)|
 <p></details>
 
+***
+
+
 ## Function calls
 
 Parameters for functions are always passed through the stack. The return value is stored in SREG_AX.
