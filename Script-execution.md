@@ -16,18 +16,18 @@ Before discussing instructions, we must mention registers, for instructions ofte
 |1|SREG_SP|Holds the stack pointer. It points to the next free stack address|
 |2|SREG_MAR|Holds a memory address for reading from and writing to memory. Direct memory reads and writes go through this register. An exception are reads to values on the stack, which can be accessed relative to the stack pointer.|
 |3|SREG_OP|When calling a member function of an AGS script object, this register holds the memory address of the object (**this** address).|
-|4-7|SREG_AX, SREG_BX, SREG_CX, SREG_DX|General purpose registers. They can hold both int and float values since there are no dedicated floating point registers. DX is currently reserved.|
+|4-7|SREG_AX, SREG_BX, SREG_CX, SREG_DX|General purpose registers. They can hold both int and float values since there are no dedicated floating point registers. CX and DX are currently reserved.|
 
 
 ## Instructions
 
 Each instruction in the byte code has following format:
 
-0xIICCCCCC [0xP1P1P1P1 [0xP2P2P2P2]]
+0xIICCCCCC [0xP1P1P1P1 [0xP2P2P2P2 [0xP3P3P3P3]]]
 
-Where **I** = script instance id, **C** = operation code (aka **opcode**), **P1** = optional first parameter, **P2** = optional second parameter.
+Where **I** = script instance id, **C** = operation code (aka **opcode**), **P1** - **P3** = optional parameters.
 
-Instructions have variable length depending on how much parameters they take. The opcode itself takes 4 byte, with instance id packed in the highest byte, and each parameter additional 4 byte. There can be 0 to 2 parameters, which results in total 4 to 12 bytes per instruction.
+Instructions have variable length depending on how much parameters they take. The opcode itself takes 4 byte, with instance id packed in the highest byte, and each parameter additional 4 byte. There can be 0 to 3 parameters, which results in total 4 to 16 bytes per instruction.
 
 ## Opcodes
 
