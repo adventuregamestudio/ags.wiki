@@ -114,3 +114,64 @@ In case of nested conditions or loops we also permit omitting braces but only if
 
 Please use discretion when omitting curvy braces and try to not overdo, especially if surrounded by complex code with lots of nesting.
 
+## Naming Conventions
+
+The user types: classes, structs, enums and typedefs, - as well as global entities such as namespaces, global constants and global variables should be named using upper _CamelCase_ notation.
+It is also suggested to begin global variables with 'g_' or 'gl_' prefix.
+
+<pre>
+class AnimatedButton;
+struct Rect;
+</pre>
+```typedef std::unordered_map<String, Object> MapOfObjects;```
+<pre>
+Bitmap *gl_VirtualScreen;
+</pre>
+
+When creating aliases (typedefs) for standard containers and smart pointers you may add some kind of simple prefix indicating the aliased type, for example:
+
+```typedef std::shared_ptr<Bitmap> PBitmap;```
+
+```typedef std::vector<int> VInts;```
+
+Enum's constants (not enum type itself) while being in CamelCase should be prefixed with letter 'k'.
+Constant names are also allowed to have two or more parts separated by underscores ('_'). Constants within same enum might share a common first word indicating their relation, for example:
+
+<pre>enum TypeOfAction
+{
+    kAction_Default,
+    kAction_Special,
+    kAction_Other
+};</pre>
+
+Class methods and public data fields should also follow CamelCase notation.
+Private class fields should be named using lower _camelCase_ and prefixed with an underscore ('_') to distinguish single-worded members from local variables (see further):
+
+<pre>
+class MyClass
+{
+public:
+    MyClass();
+    ~MyClass();
+    void PublicMethod();
+
+    int PublicField;
+
+private:
+    void PrivateMethod();
+
+    int _privateField;
+}
+</pre>
+
+Local variables and function arguments should be named in all lowercase with underscores separating parts of name when necessary (but not as a prefix).
+
+<pre>
+void SomeFunction(int func_arg1, int func_arg2)
+{
+    int local_var = 0;
+}
+</pre>
+
+Names should be as descriptive as possible, without being overly verbose. Functions particularly should indicate what they actually do, so a name such as "GetID()" would be preferred over simply naming the function "ID()".
+
