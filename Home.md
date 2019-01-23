@@ -1,4 +1,6 @@
-### Maintenance
+### Development and maintenance
+
+* [[Coding convention (C++)|https://github.com/adventuregamestudio/ags/wiki/AGS-Coding-Conventions-(Cpp)]]
 
 * [[Public release: procedure|Public release: procedure]]
 
