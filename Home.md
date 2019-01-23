@@ -11,3 +11,7 @@
 * [[Script memory|Script memory]]
 
 * [[Script execution|Script execution]]
+
+### Tools
+
+* [agsutils](https://github.com/rofl0r/agsutils) - unpack/repack game data, disassemble and assemble game scripts.
