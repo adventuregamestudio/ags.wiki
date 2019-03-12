@@ -7,7 +7,7 @@ This article explains how this is done and how one can extend or otherwise modif
 
 We begin with script declaration as this is the simpliest part.
 Engine's API is declared in a file called **agsdefns.sh**. This file is located in Editor/AGS.Editor/Resources and is embedded into the editor application as a resource.
-When the game scripts are compiled the this file is copied into the temporary script header named **_BuiltInScriptHeader.ash** which is then included into every script module prior to any other header.
+When the game scripts are compiled this file is copied into the temporary script header named **_BuiltInScriptHeader.ash** which is then included into every script module prior to any other header.
 The content of **agsdefns.sh** should be treated as a regular AGS script header in every aspect (syntax etc).
 
 
@@ -80,16 +80,16 @@ RuntimeScriptValue struct is used by interpreter as a universal variable. This s
 * Integer
 * Float
 * String pointer
-* Static or dynamic managed object
-* Static or dynamic array
+* Managed object
+* Managed array
 * Function pointer
 
 as well as few auxiliary ones used only internally by the interpreter. For the regular script function the integer, float, string and dynamic object are most common.
 Common value types are assigned simply as `scval.SetInt32(number)` and `scval.SetFloat(number)`. Assigning booleans is done using function `SetInt32AsBool` (because bools are stored as ints).
 
-Dynamic objects must be accompanied by a manager that handles operations on it. For historical reasons some objects work as their own managers (refered to as "auto-objects" below), others use singleton objects. Please refer to following topic if you'd like further information: [[Script objects and Dynamic objects]]
+Script objects must be accompanied by a manager that handles operations on it. For historical reasons some objects work as their own managers (refered to as "auto-objects" below), others use singleton managers. Please refer to following topic if you'd like further information: [[Script objects and Dynamic objects]]
 
-The examples of assigning dynamic object to ScriptValue: `scval.SetDynamicObject(characterPtr, &ccDynamicCharacter)`, `scval.SetDynamicObject(dynSpritePtr, dynSpritePtr)`, and so on.
+The examples of assigning objects to ScriptValue: `scval.SetDynamicObject(characterPtr, &ccDynamicCharacter)`, `scval.SetDynamicObject(dynSpritePtr, dynSpritePtr)`, and so on.
 Managed strings are assigned as const char* pointers with `myScriptStringImpl` as a manager, e.g.: `scval.SetDynamicObject(cstr, myScriptStringImpl);`
 
 
@@ -101,7 +101,7 @@ Let's assume engine declares `Character.CanWalkTo` which accepts a `Character*` 
 <pre>
 RuntimeScriptValue Sc_Character_CanWalkTo(void *self, const RuntimeScriptValue *params, int32_t param_count)
 {
-    CharacterInfo* ch = static_cast<CharacterInfo*>(self); // character objects are represented as CharacterInfo struct
+    CharacterInfo* ch = static_cast< CharacterInfo* >(self); // character objects are represented as CharacterInfo struct
     int x = params[0].ToInt();
     int y = params[1].ToInt();
     bool result = Character_CanWalkTo(ch, x, y);
@@ -145,7 +145,7 @@ ccAddExternalFunctionForPlugin("Label::set_TextColor", (void*)Label_SetColor);
 ## API versioning
 
 The official API contents are defined by the builtin header **agsdefns.sh**, and like with user script there are ways to enable or disable parts using preprocessor commands and flags.
-Following are three general methods.
+The two common methods are API version switch and component switches.
 
 
 ### API version switch
@@ -156,7 +156,7 @@ API versions are registered as `enum ScriptAPIVersion` in Editor/AGS.Types/Enums
 Every registered API version corresponds to a pair of preprocessor flags named `SCRIPT_API_vXXX` and `SCRIPT_COMPAT_vXXX` where XXX are version numbers (for example `SCRIPT_API_v340` and `SCRIPT_COMPAT_v340` are defined for ScriptAPIVersion.v340).
 
 When user chooses "Script API version" preprocessor defines all SCRIPT_API_vXXX flags starting from the *lowest* known and *up* to the corresponding version inclusively.
-When user chooses "Script compatibility level" preprocessor defines all SCRIPT_COMPAT_vXXX flags starting from the *highest* known and *down* to the corresponding version inclusively.
+When user chooses "Script compatibility level" preprocessor defines all SCRIPT_COMPAT_vXXX flags starting from the *chosen API version* and *down* to the chosen compatibility level inclusively.
 
 The available script API is determined by two bounds: upper bound determines which new API parts will be enabled, and lower bound determines which obsolete API parts will be disabled.
 Upper bound depends on defined SCRIPT_API_vXXX macros. For every macro defined the corresponding API contents should be enabled. If certain macro is not defined, then those (newer) API contents stay disabled.
@@ -195,6 +195,20 @@ Above disables StopSound function when STRICT_AUDIO is enabled.
 
 Similar flags may be introduced if you'd like to make one switch that toggles whole relevant group of API items. But the use cases may be limited since different functions in this group may rely on different versions of API.
 
+### A note on ifver/ifnver
+
+There are two preprocessor commands that let user to switch code depending on the version of AGS Editor: `#ifver` and `#ifnver`. They are used like this:
+<pre>
+#ifver 3.5.0
+// do stuff for 3.5.0 and above
+#endif
+#ifnver 3.5.0
+// do stuff for versions below 3.5.0
+#endif
+</pre>
+
+**We strongly suggest you DON'T USE THEM for builtin API**. The problem is that these commands refer to Editor's version, while usually you want same Editor to be able to support multiple API versions.
+
 
 ### Typical changes: ammending API
 
@@ -206,7 +220,7 @@ When you simply add new items to script API make sure you put them under corresp
 #endif
 </pre>
 
-This way such item will only be included if user set Script API version 3.4.0 *or higher*. It does not matter whether this is a global function, member method, global variable or a new type (struct), that will work in either case.
+This way such item will only be included if user set Script API version 3.5.0 *or higher*. It does not matter whether this is a global function, member method, global variable or a new type (struct), that will work in either case.
 
 NOTE: it's recommended to put new API to the end of function list (in struct or related group of global functions): that helps finding them and also reduces number of #ifdef/#ifndef blocks.
 
@@ -246,3 +260,5 @@ For example:
   import function LockViewAligned(int view, int loop, Alignment, StopMovementStyle=eStopMoving);
 #endif
 </pre>
+
+The first function will be included if API version is 3.5.0 or higher, and the second if API version is lower than 3.5.0.
