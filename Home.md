@@ -2,6 +2,8 @@
 
 * [[Coding convention (C++)|https://github.com/adventuregamestudio/ags/wiki/AGS-Coding-Conventions-(Cpp)]]
 
+* [[A quick guide to Script API]]
+
 * [[Public release: procedure|Public release: procedure]]
 
 * [[Public release: contents|Public release: contents]]
