@@ -117,7 +117,9 @@ From a game developer perspective I prefer to handle the touch events myself (ha
 
 Because at this point we at least have AGS4 with SDL2 working on Linux and Windows, from now on it's time to replan things.
 
---
+---
+
+# Task List
 
 1. [ ] Set a branch to commit this sdl implementations;
 2. [ ] Reduce Allegro BITMAPS part 1;
