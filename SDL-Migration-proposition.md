@@ -1,4 +1,4 @@
-This ticket is to discuss move AGS to SDL2 instead of Allegro, with **ags4** mindset. Jump to the end for tasklist.
+This ticket is to discuss move AGS to SDL2 instead of Allegro, with **ags4** mindset. Jump to the end for [tasklist](https://github.com/adventuregamestudio/ags/wiki/SDL-Migration-proposition#task-list).
 
 [SDL API docs is here](https://wiki.libsdl.org/APIByCategory). 
 
