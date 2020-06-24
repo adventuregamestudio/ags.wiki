@@ -35,7 +35,11 @@ I recommend using `AGS_NO_VIDEO_PLAYER` flag through the development or stubing 
 
 ## 4. SDL Library placement in Filesystem and CMakeLists.txt, Makefile, Vcxproj, ...
 
-SDL will be referenced in `Common/` and `Engine/`. I prefer adding it in the repository like Sonneveld did, in `/libsrc`, but this has a terrible side effect that now I need to learn how to build SDL, which is easy in Linux but I can't seem to figure out from the Windows side. Ignore Android and iOS here.
+SDL will be referenced in `Common/` and `Engine/`. I prefer adding it in the repository like Sonneveld did, in `/libsrc`, but this has a terrible side effect that now I need to learn how to build SDL, which is easy in Linux but I can't seem to figure out from the Windows side.
+
+So it may be easier that we do the properties(VS)/include(Makefile)/fetch &include(CMake) way like vorbis and other libraries. 
+
+Ignore Android and iOS here.
 
 ## 5. SDL in the CI and Dockerfiles
 
