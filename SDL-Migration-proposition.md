@@ -16,7 +16,7 @@ I suggest forking `ags4` into `ags4-sdl2` and working there so it's easier to ke
 
 ## 2. Reduce Allegro BITMAPS part 1.
 
-We use some allegro libraries for some operations that I imagine we intend to preserve for Drawing Surface and possibly other places.
+We use some allegro add-on libraries, that depend on Allegro itself, for some operations for Drawing Surface and possibly other places.
 
 They kinda operate with some minimal Allegro expectations I think can be removed but gettind rid of them right now is hard for me to figure out, so need help dealing here. Note that these are used in the Editor too. This should help fail fast, if we can't figure this out, then going the approach Sonneveld did will be faster.
 
