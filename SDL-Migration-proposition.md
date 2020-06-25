@@ -61,7 +61,7 @@ This is only a decision and no code should come from this task.
 
 ## 8. Path handling
 
-AGS uses `allegro/file.h` for a single `canonicalize_filename()` function. The [SDL FileSystem is kinda slim](https://wiki.libsdl.org/CategoryFilesystem), but has some helpful multiplatform solutions. Still, we need to write some of own functions to "unallegry"
+AGS uses `allegro/file.h` for a single `canonicalize_filename()` function. The [SDL FileSystem is kinda slim](https://wiki.libsdl.org/CategoryFilesystem), but has some helpful multiplatform solutions. Still, we need to write some of own functions to "unallegrify"
 `Common/util/path.cpp` and `Common/util/misc.cpp`.
 
 Also, we should just use dirent, and yes [`dirent.h` in Windows too](https://github.com/ericoporto/agsconfig/blob/master/libs/dirent/include/dirent.h).
