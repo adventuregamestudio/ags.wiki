@@ -66,7 +66,13 @@ AGS uses `allegro/file.h` for a single `canonicalize_filename()` function. The [
 
 Also, we should just use dirent, and yes [`dirent.h` in Windows too](https://github.com/ericoporto/agsconfig/blob/master/libs/dirent/include/dirent.h).
 
-## 9. SDL Events
+## 9. Audio and SDL and AGS
+
+AGS uses Allegro to pass audio to different audio drivers. This all lives in the neat directory `Engine/media/audio/` and has also to be initialized in the `Engine/main/engine.cpp`. Reading on [SDL Audio](https://wiki.libsdl.org/CategoryAudio), it appears to be meant more to play a wav file and have the decompression/decoding from elsewhere. Sonneveld used "SDL_sound" (it's an external library made by iccullus too) and created a new audiocore there that also uses OpenAL. I recommend taking a look in his source code [ags3--sdl2/Engine/media/audio](https://github.com/adventuregamestudio/ags/tree/ags3--sdl2/Engine/media/audio).
+
+Sound programming is very alien to me so I hope someone can figure this out.
+
+## 10. SDL Events
 
 [SDL_Event](https://wiki.libsdl.org/SDL_Event) is the first subsystem we will implement. SDL will handle [Mouse](https://wiki.libsdl.org/CategoryMouse) and [Keyboard](https://wiki.libsdl.org/CategoryKeyboard) instead of Allegro. This task includes figuring where SDL Events handling for keyboard and mouse should go. This should replace initializing keyboard and mouse in Allegro.
 
@@ -80,12 +86,6 @@ Keyboard and mouse impacts:
 - `Engine/main/engine.cpp` [master](https://github.com/adventuregamestudio/ags/blob/master/Engine/main/engine.cpp)|[ags3--sdl2](https://github.com/adventuregamestudio/ags/blob/ags3--sdl2/Engine/main/engine.cpp)|[ags4](https://github.com/adventuregamestudio/ags/blob/ags4/Engine/main/engine.cpp)
 
 I don't know if figuring things like mouse/window position will be possible, so this may not be done in one swept. Keyboard should be easier.
-
-## 10. Audio and SDL and AGS
-
-AGS uses Allegro to pass audio to different audio drivers. This all lives in the neat directory `Engine/media/audio/` and has also to be initialized in the `Engine/main/engine.cpp`. Reading on [SDL Audio](https://wiki.libsdl.org/CategoryAudio), it appears to be meant more to play a wav file and have the decompression/decoding from elsewhere. Sonneveld used "SDL_sound" (it's an external library made by iccullus too) and created a new audiocore there that also uses OpenAL. I recommend taking a look in his source code [ags3--sdl2/Engine/media/audio](https://github.com/adventuregamestudio/ags/tree/ags3--sdl2/Engine/media/audio).
-
-Sound programming is very alien to me so I hope someone can figure this out.
 
 ## 11. SDL Video and Window handling and graphics
 
@@ -135,8 +135,8 @@ Because at this point we at least have AGS4 with SDL2 working on Linux and Windo
 6. [ ] SDL in AGS Architecture decision;
 7. [ ] Keycode decision;
 8. [ ] Path handling;
-9. [ ] SDL Events;
-10. [ ] New audio system for AGS;
+9. [ ] New audio system for AGS;
+10. [ ] SDL Events;
 11. [ ] Replacing platform window and graphics for SDL Video;
 12. [ ] Adding back Directx9 render with SDL;
 13. [ ] Fixing video playback back;
