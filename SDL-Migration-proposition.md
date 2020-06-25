@@ -64,6 +64,8 @@ This is only a decision and no code should come from this task.
 AGS uses `allegro/file.h` for a single `canonicalize_filename()` function. The [SDL FileSystem is kinda slim](https://wiki.libsdl.org/CategoryFilesystem), but has some helpful multiplatform solutions. Still, we need to write some of own functions to "unallegry"
 `Common/util/path.cpp` and `Common/util/misc.cpp`.
 
+Also, we should just use dirent, and yes [`dirent.h` in Windows too](https://github.com/ericoporto/agsconfig/blob/master/libs/dirent/include/dirent.h).
+
 ## 9. SDL Events
 
 [SDL_Event](https://wiki.libsdl.org/SDL_Event) is the first subsystem we will implement. SDL will handle [Mouse](https://wiki.libsdl.org/CategoryMouse) and [Keyboard](https://wiki.libsdl.org/CategoryKeyboard) instead of Allegro. This task includes figuring where SDL Events handling for keyboard and mouse should go. This should replace initializing keyboard and mouse in Allegro.
