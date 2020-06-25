@@ -53,7 +53,7 @@ SDL has a good C API and we will use it directly as much as possible. If somethi
 
 ## 7. Keycodes
 
-AGS has AGS Keycodes for the keyboard input. SDL2 has `SDL_SCANCODE`s and `SDLK_`s. Currently, the AGS Keycodes are dealt in `ac/sys_events.cpp`.
+AGS has AGS Keycodes for the keyboard input. SDL2 has `SDL_SCANCODE`s and `SDLK_`s. Currently, the AGS Keycodes are dealt in `ac/sys_events.cpp`, and [other places mentioned further](https://github.com/adventuregamestudio/ags/wiki/SDL-Migration-proposition#10-sdl-events).
 
 Should there be some dictionary for these key code somewhere or should we use the SDL codes directly? If we should have a dictionary, where should it be? Note, [SDL has tons of codes](https://github.com/spurious/SDL-mirror/blob/master/include/SDL_keycode.h). Here's how Sonneveld did it: [ags3--sdl2/Engine/ac/sys_events.cpp](https://github.com/adventuregamestudio/ags/blob/ags3--sdl2/Engine/ac/sys_events.cpp)
 
