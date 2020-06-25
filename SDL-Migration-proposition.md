@@ -68,13 +68,15 @@ Also, we should just use dirent, and yes [`dirent.h` in Windows too](https://git
 
 ## 9. Audio and SDL and AGS
 
+SDL Audio is the first subsytem we will implement. Except it may require some more thoughts, on additional libraries.
+
 AGS uses Allegro to pass audio to different audio drivers. This all lives in the neat directory `Engine/media/audio/` and has also to be initialized in the `Engine/main/engine.cpp`. Reading on [SDL Audio](https://wiki.libsdl.org/CategoryAudio), it appears to be meant more to play a wav file and have the decompression/decoding from elsewhere. Sonneveld used "SDL_sound" (it's an external library made by iccullus too) and created a new audiocore there that also uses OpenAL. I recommend taking a look in his source code [ags3--sdl2/Engine/media/audio](https://github.com/adventuregamestudio/ags/tree/ags3--sdl2/Engine/media/audio).
 
 Sound programming is very alien to me so I hope someone can figure this out.
 
 ## 10. SDL Events
 
-[SDL_Event](https://wiki.libsdl.org/SDL_Event) is the first subsystem we will implement. SDL will handle [Mouse](https://wiki.libsdl.org/CategoryMouse) and [Keyboard](https://wiki.libsdl.org/CategoryKeyboard) instead of Allegro. This task includes figuring where SDL Events handling for keyboard and mouse should go. This should replace initializing keyboard and mouse in Allegro.
+[SDL_Event](https://wiki.libsdl.org/SDL_Event) is the second subsystem we will implement. SDL will handle [Mouse](https://wiki.libsdl.org/CategoryMouse) and [Keyboard](https://wiki.libsdl.org/CategoryKeyboard) instead of Allegro. This task includes figuring where SDL Events handling for keyboard and mouse should go. This should replace initializing keyboard and mouse in Allegro.
 
 Keyboard and mouse impacts:
 - `Engine/ac/sys_events.cpp` [master](https://github.com/adventuregamestudio/ags/blob/master/Engine/ac/sys_events.cpp)|[ags3--sdl2](https://github.com/adventuregamestudio/ags/blob/ags3--sdl2/Engine/ac/sys_events.cpp)|[ags4](https://github.com/adventuregamestudio/ags/blob/ags4/Engine/ac/sys_events.cpp)
