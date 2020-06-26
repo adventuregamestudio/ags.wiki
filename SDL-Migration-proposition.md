@@ -70,7 +70,9 @@ Also, we should just use dirent, and yes [`dirent.h` in Windows too](https://git
 
 SDL Audio is the first subsytem we will implement. Except it may require some more thoughts, on additional libraries.
 
-AGS uses Allegro to pass audio to different audio drivers. This all lives in the neat directory `Engine/media/audio/` and has also to be initialized in the `Engine/main/engine.cpp`. Reading on [SDL Audio](https://wiki.libsdl.org/CategoryAudio), it appears to be meant more to play a wav file and have the decompression/decoding from elsewhere. Sonneveld used "SDL_sound" (it's an external library made by iccullus too) and created a new audiocore there that also uses OpenAL. I recommend taking a look in his source code [ags3--sdl2/Engine/media/audio](https://github.com/adventuregamestudio/ags/tree/ags3--sdl2/Engine/media/audio).
+AGS uses Allegro to pass audio to different audio drivers. This all lives in the neat directory `Engine/media/audio/` and has also to be initialized in the `Engine/main/engine.cpp`. Reading on [SDL Audio](https://wiki.libsdl.org/CategoryAudio), it appears to be meant more to play a wav file and have the decompression/decoding from elsewhere. I think we can use Ogg and Vorbis for a start and pass the result of [decoding to SDL](https://github.com/rcgordon/Serious-Engine/blob/29c44aed166872552c4e4c353ff6db4c3f0c08df/Sources/Engine/Sound/SoundLibrary.cpp#L133).
+
+Sonneveld used "SDL_sound" (it's an external library made by iccullus too) and created a new audiocore there that also uses OpenAL (note: iccullus also has MojoAL, which is OpenAL SDL port, maybe worth checking?). I recommend taking a look in his source code [ags3--sdl2/Engine/media/audio](https://github.com/adventuregamestudio/ags/tree/ags3--sdl2/Engine/media/audio).
 
 Sound programming is very alien to me so I hope someone can figure this out.
 
