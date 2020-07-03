@@ -1,5 +1,3 @@
-# AGS Virtual FileSystem
-
 Both the AGS Engine and Editor can read and write to virtual files that are stored
 in packages (like `game.ags` or `audio.vox`).
 
