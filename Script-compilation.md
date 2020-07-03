@@ -5,8 +5,8 @@ bytecode that can be ran in the AGS script execution logic. This bytecode can be
 directly translated to assembly code for easier comprehension if so desired.
 
 Whenever the Compiler works with Scripts or Headers, these are already preprocessed,
-meaning that macros (code starting with `#` character) have already been successfully
-executed and stripped from the resulting files.
+meaning that macros (code starting with `#` character) and comments have already been 
+successfully executed and stripped from the resulting files.
 
 ## The Compiler Execution
 
