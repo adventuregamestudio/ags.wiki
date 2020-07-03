@@ -34,7 +34,7 @@ The compiler generates the following data in a `ccScript` object:
 - strings : is an initialized block of memory that contains all the concatenated 
 string literals, separated by \0
 
-- code : is a chunk of Bytecode (machine code)
+- code : is a chunk of Bytecode (ags machine code)
 
 - fixups : is an array of pointers into code. Each pointer declares that the 
 respective address in code has to be patched by the linker in some way before it
