@@ -6,7 +6,7 @@ directly translated to assembly code for easier comprehension if so desired.
 
 Whenever the Compiler works with Scripts or Headers, these are already preprocessed,
 meaning that macros (code starting with `#` character) and comments have already been 
-successfully executed and stripped from the resulting files.
+successfully stripped from the resulting files.
 
 ## The Compiler Execution
 
