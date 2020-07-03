@@ -15,14 +15,14 @@ Currently, the compiler usage works through certain steps.
 1. It starts up with `ccRemoveDefaultHeaders()` to clean and set up the headers 
 for usage.
 
-2. It then uses `ccAddDefaultHeader` to pass Headers that should be considered for
+2. It then uses `ccAddDefaultHeader()` to pass Headers that should be considered for
 the script we are going to compile.
 
-3. Use `ccSetSoftwareVersion` once, to set the Editor version.
+3. Use `ccSetSoftwareVersion()` once, to set the Editor version.
 
-4. Applies `ccSetOption` as many times as there are relevant options for it.
+4. Applies `ccSetOption()` as many times as there are relevant options for it.
 
-5. Finally it runs `ccCompileText` producing the output object we want.
+5. Finally it runs `ccCompileText()` producing the output object we want.
 
 
 ## The Compiler Output
