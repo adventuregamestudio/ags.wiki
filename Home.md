@@ -16,6 +16,8 @@
 
 * [[Script execution|Script execution]]
 
+* [[Script compilation|Script compilation]]
+
 * [[AGS Virtual FileSystem|AGS Virtual FileSystem]]
 
 ### Tools
