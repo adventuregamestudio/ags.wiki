@@ -16,6 +16,8 @@
 
 * [[Script execution|Script execution]]
 
+* [[AGS Virtual FileSystem|AGS Virtual FileSystem]]
+
 ### Tools
 
 * [agsutils](https://github.com/rofl0r/agsutils) - unpack/repack game data, disassemble and assemble game scripts.
