@@ -1,25 +1,6 @@
 Both the AGS Engine and Editor can read and write to virtual files that are stored
 in packages (like `game.ags` or `audio.vox`). Below is detailed some of the current implementation used.
 
-## Streams
-
-A stream is a sequence of bytes with a beginning and an end, where the beginning
-and end may or may not match the beginning and end of a file. We can define an
-order in which bytes are stored, an assign meaning to ordered groups of ordered
-bytes to serialize or deserialize information.
-
-```
-[[0 1 [2 3] 4] 5 6 7]
-```
-
-_if we consider 0-7 above as each a byte, we can consider the group of bytes enclosed by any bracket pair as a stream_
-
-A stream can then be defined in this way from the following parameters:
-
-- Offset, the position where the stream starts in a group of sequential bytes
-- Length, which tells us the end of the stream
-- Byte array, the actual bytes in the stream
-
 ## MultiFileLib
 
 MultiFileLib is a library that is replicated in both on the Editor and on the Common
