@@ -20,7 +20,7 @@
 
 * [[AGS Virtual FileSystem|AGS Virtual FileSystem]]
 
-* [[AGS Game Build process (3.5.*)|AGS Game Build process (3.5.*)]]
+* [AGS Game Build process (3.5.*)](https://github.com/adventuregamestudio/ags/wiki/AGS-Game-Build-process-(3.5.*))
 
 ### Tools
 
