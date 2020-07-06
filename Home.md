@@ -20,6 +20,8 @@
 
 * [[AGS Virtual FileSystem|AGS Virtual FileSystem]]
 
+* [[AGS Game Build process (3.5.*)|AGS Game Build process (3.5.*)]]
+
 ### Tools
 
 * [agsutils](https://github.com/rofl0r/agsutils) - unpack/repack game data, disassemble and assemble game scripts.
