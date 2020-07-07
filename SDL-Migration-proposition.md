@@ -37,6 +37,8 @@ c/          dispsw.c    gfx.c       midi.c    rotate.c    unix/       vtable8.c
 colblend.c  dither.c    graphics.c  pcx.c     sdl2/       vtable15.c  vtable.c
 ```
 
+vtables are used for bmp of different depths. There are still files above that are never used.
+
 ## 3. Apeg and Video
 
 APEG is the add-on library for Allegro. In AGS this is reasonably separated in [`Engine/media/video.cpp`](https://github.com/adventuregamestudio/ags/blob/ags4/Engine/media/video.cpp).
