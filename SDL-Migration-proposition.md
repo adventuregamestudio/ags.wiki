@@ -30,11 +30,11 @@ We use bitmap drawing on the Editor too, so this is hard to get rid now. Sonneve
 
 ```
  ags3--sdl2  …  libsrc  allegro  src  ls
-allegro.c   color.c     file.c      inline.c  polygon.c   stream.c    vtable16.c  win
+allegro.c   color.c     file.c      inline.c  polygon.c   stream.c    vtable16.c  win/
 blit.c      config.c    fli.c       libc.c    quantize.c  timer.c     vtable24.c
 bmp.c       dataregi.c  flood.c     math.c    readbmp.c   unicode.c   vtable32.c
-c           dispsw.c    gfx.c       midi.c    rotate.c    unix        vtable8.c
-colblend.c  dither.c    graphics.c  pcx.c     sdl2        vtable15.c  vtable.c
+c/          dispsw.c    gfx.c       midi.c    rotate.c    unix/       vtable8.c
+colblend.c  dither.c    graphics.c  pcx.c     sdl2/       vtable15.c  vtable.c
 ```
 
 ## 3. Apeg and Video
