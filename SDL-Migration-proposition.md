@@ -26,6 +26,17 @@ They kinda operate with some minimal Allegro expectations I think can be removed
 - alfont, tiny library we use for rasterizing text to Bitmaps
   - higly connected with `Engine/font`.
 
+We use bitmap drawing on the Editor too, so this is hard to get rid now. Sonneveld strategy was to keep mostly just the Bitmap drawing from Allegro while deleting practically everything else:
+
+```
+ ags3--sdl2  …  libsrc  allegro  src  ls
+allegro.c   color.c     file.c      inline.c  polygon.c   stream.c    vtable16.c  win
+blit.c      config.c    fli.c       libc.c    quantize.c  timer.c     vtable24.c
+bmp.c       dataregi.c  flood.c     math.c    readbmp.c   unicode.c   vtable32.c
+c           dispsw.c    gfx.c       midi.c    rotate.c    unix        vtable8.c
+colblend.c  dither.c    graphics.c  pcx.c     sdl2        vtable15.c  vtable.c
+```
+
 ## 3. Apeg and Video
 
 APEG is the add-on library for Allegro. In AGS this is reasonably separated in [`Engine/media/video.cpp`](https://github.com/adventuregamestudio/ags/blob/ags4/Engine/media/video.cpp).
