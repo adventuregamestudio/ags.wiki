@@ -2,17 +2,17 @@
 -- Common Definitions
 --------------------------------------------------------------------------
 
-Game Data: what defines a game.<br>
-Asset: a distinct piece of Game Data.<br>
-Game Source: an original game assets provided by user.<br>
-Game Package: a final game form that can be run by the Engine. This is how game is supposed to be distributed.<br>
-** NB **: Game Source and Game Package may be represented by same format or different ones.<br>
-Engine: a program that loads and executes Game Data.<br>
-Runtime Data: a game represented in the engine's memory.<br>
-Game Logic: rules that determine how the engine uses game data and runs the game.<br>
-Build Tools: non-visual (no GUI) programs that convert Game Project into the runnable Game Data.<br>
-Game Building: a process of converting Game Source into Game Data. This involves using Build Tools.<br>
-IDE: a visual program, with graphical user interface, that helps user work with the Game Source, run Game Building, and other operations.<br>
+**Game Data**: what defines a game.<br>
+**Asset**: a distinct piece of Game Data.<br>
+**Game Source**: an original game assets provided by user.<br>
+**Game Package**: a final game form that can be run by the Engine. This is how game is supposed to be distributed.<br>
+** **NB** **: Game Source and Game Package may be represented by same format or different ones.<br>
+**Engine**: a program that loads and executes Game Data.<br>
+**Runtime Data**: a game represented in the engine's memory.<br>
+**Game Logic**: rules that determine how the engine uses game data and runs the game.<br>
+**Build Tools**: non-visual (no GUI) programs that convert Game Project into the runnable Game Data.<br>
+**Game Building**: a process of converting Game Source into Game Data. This involves using Build Tools.<br>
+**IDE**: a visual program, with graphical user interface, that helps user work with the Game Source, run Game Building, and other operations.<br>
 
 
 ---------------------------------------------------------
