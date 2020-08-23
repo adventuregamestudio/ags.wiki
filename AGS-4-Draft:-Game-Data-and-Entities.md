@@ -34,14 +34,14 @@ Engine may provide default game program as an optional separate component. So do
 
 Entities are defined by their properties.<br>
 Properties are universal and consistent, in the sense that a property may be addressed at design time or runtime, changed by the engine's built-in behavior, by loading and applying a data file, by script, by plugin.<br>
-The guideline for properties and behaviors is such that if the engine can implement certain entity behavior, then script or plugin could implement same behavior by using only exposed entity properties. This guarantees that there's no hidden mechanism in the game logic, and user may recreate and adjust any behavior.<br>
 
 Entity has a game-wide unique ID that allows to reference it.<br>
 
 All entities may be created, modified, saved, loaded or deleted anytime.<br>
 Loading entities from game data should be no different from loading them from a game save, or instantiating them in script.<br>
 
-Default game behavior is implemented in the engine, but it may be likewise implemented by user in a script or plugin.<br>
+The guideline for properties and behaviors is such that if the engine can implement certain entity behavior, then script or plugin could implement same behavior by using only exposed entity properties. This guarantees that there's no hidden mechanism in the game logic, and user may recreate and adjust any behavior.<br>
+Default game logic may be implemented in the engine, but it may be likewise be implemented by user in a script or plugin.<br>
 The game system should be organized so that it might be possible to have game logic purely in script, with engine only providing low-level functionality (rendering, IO, etc).<br>
 
 
