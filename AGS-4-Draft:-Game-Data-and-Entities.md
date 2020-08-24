@@ -72,19 +72,22 @@ This means that if parent moves all children move along, and if child has a moti
 
 TODO: how to support events and attach scripts to things?
 
-* Thing or Thing2D, inherits Entity<br>
+* Thing (or Thing2D), inherits Entity<br>
     entity in 2D space<br>
     has transform (position, scale, rotation)<br>
 
-* GraphicItem (SpriteItem, etc), inherits Thing2D<br>
+* GraphicItem (SpriteItem, etc), inherits Thing<br>
     has a sprite (can be drawn upon too)<br>
     has all necessary advanced graphical properties (render layer reference, shader etc)<br>
+
+* InteractiveItem (term?), inherits GraphicItem<br>
+    has interaction mask/shape, which helps to determine when the entity is being clicked on<br>
 
 TODO: how to support graphic z-layers?<br>
 TODO: how to support individual render resolutions?<br>
 TODO: how to support animations? E.g. Animation/Tween entity similar to AudioPlayback that is given a reference to GraphicItem it animates?<br>
 
-* RoomObject, inherits GraphicItem<br>
+* RoomObject, inherits InteractiveItem<br>
     has 2D collider, supports interacting with other RoomObjects and walkable areas<br>
 
 * Character, inherits RoomObject<br>
@@ -93,11 +96,11 @@ TODO: how to support animations? E.g. Animation/Tween entity similar to AudioPla
 * Area, inherits Thing<br>
     has size and shape<br>
 
-* GUI, inherits GraphicItem<br>
+* GUI, inherits InteractiveItem<br>
 
 * AudioPlayback, inherits Entity<br>
 
-* AudioEmitter, inherits Thing2D<br>
+* AudioEmitter, inherits Thing<br>
     defines position of an AudioPlayback in 2D space<br>
 
 and so on
