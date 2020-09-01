@@ -46,24 +46,38 @@ The game system should be organized so that it might be possible to have game lo
 
 
 ---------------------------------------------------------
--- Scenes and entity relations
+-- Entity relations
 ---------------------------------------------------------
 
-Entities may have any number of children entities and one parent (if this entity is a child of another).<br>
+Two basic entity relations are *ownership* and *parentship*.<br>
 
-The Scene is an abstract container, which begins with the root entity. That may be any kind of entity subtype. All the children of this root become part of the scene.<br>
+Ownership affects the entity lifetime and serialization. Subjects are destroyed if owner was destroyed. By default subjects are also serialized when owner is serialized.<br>
+Entities may have any number of subjects (owned entities) and one owner (if this entity is a subject of another).<br>
+
+Parentship defines how the behavior of one entity (parent) overrides others (children). The affected behaviors may be expanded in advanced entity subtypes.<br>
+The common example is *transform* property: for entities that define "position" in space, children's position will be applied relatively to their parent's. This means that if parent moves then all children move along, and if child has a motion of its own then it produces a relative motion around parent.<br>
+Entities may have any number of children and one parent (if this entity is a child of another).<br>
+
+Owner and parent of an entity may be assigned and changed anytime. Entity's owner is the initial parent also. In a common situation owner and parent match, but user may assign different parent, to pursue a special effect.<br>
+The rule is however that *an entity's parent must be either entity's owner or a child of its owner*. Therefore *a subject entity will always has its owner as a super-parent* (directly or indirectly).<br>
+This rule helps avoiding situations when an owner and subject end up in separate branches of parental relationship and destroying one entity would result in deletion of an entity in parallel hierarchy.<br>
+
+If the entity's parent is deleted and that parent was not the owner, entity just moves one level up along the parental hierarchy.<br>
+
+
+---------------------------------------------------------
+-- Scenes
+---------------------------------------------------------
+
+The Scene is an abstract container, which begins with the root entity which owns and parents all others (directly or indirectly). That may be any kind of entity subtype. All the subjects of this root become part of the scene.<br>
 It should be possible to create a new scene by extracting or cloning any children from this dependency tree and making topmost entity a new root.<br>
 
 For example, in default implementation there may be a global root Scene called Game. Separate dynamically loaded and unloaded sub-Scenes could be called Rooms.<br>
 Changing rooms work like unloading a sub-Scene of Game and loading another on its place.<br>
 
-Besides defining a Scene, parent-child relation may have an impact on behavior of advanced entity subtypes.<br>
-For example, for entities that define "position" in space, children's position will be applied relatively to their parent's.<br>
-This means that if parent moves all children move along, and if child has a motion of its own then its produces a relative motion around parent.<br>
-
 
 ---------------------------------------------------------
--- Default entity hierarchy (DRAFT / EXAMPLE)
+-- Default entity class hierarchy (DRAFT / EXAMPLE)
 ---------------------------------------------------------
 
 * Entity: foundation of anything else<br>
