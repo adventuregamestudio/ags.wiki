@@ -124,5 +124,9 @@ TODO: how to support animations? E.g. Animation/Tween entity similar to AudioPla
 * AudioEmitter, inherits Thing<br>
     defines position of an AudioPlayback in 2D space<br>
 
+* Inventory, inherits Entity<br>
+    has a list of stored items, may be attached to anything else to play its inventory.<br>
+    e.g. attached to character as a standard player's inventory, or attached to an object as a chest contents.
+
 and so on
 
