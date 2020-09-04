@@ -58,11 +58,18 @@ Parentship defines how the behavior of one entity (parent) overrides others (chi
 The common example is *transform* property: for entities that define "position" in space, children's position will be applied relatively to their parent's. This means that if parent moves then all children move along, and if child has a motion of its own then it produces a relative motion around parent.<br>
 Entities may have any number of children and one parent (if this entity is a child of another).<br>
 
+TODO: perhaps not the best choice of terms, may it be confusing? perhaps better do "parent" (instead of "owner") and something else like "attaching" (instead of "parent"); also see a practical example below which maybe give a hint.
+
 Owner and parent of an entity may be assigned and changed anytime. Entity's owner is the initial parent also. In a common situation owner and parent match, but user may assign different parent, to pursue a special effect.<br>
 The rule is however that *an entity's parent must be either entity's owner or a child of its owner*. Therefore *a subject entity will always has its owner as a super-parent* (directly or indirectly).<br>
 This rule helps avoiding situations when an owner and subject end up in separate branches of parental relationship and destroying one entity would result in deletion of an entity in parallel hierarchy.<br>
 
 If the entity's parent is deleted and that parent was not the owner, entity just moves one level up along the parental hierarchy.<br>
+
+EXAMPLES:<br>
+1. You may have global and local room characters. Global one is owned by the Game entity and local is owned by the Room entity. When room is loaded global character is made its child to be able to use relative coordinates consistently with everything inside.<br>
+When room is unloaded, local character is unloaded too, but global one stays and moves up in entity hierarchy to whatever parented this room prior to its disposal.<br>
+2. You may make character a child of a moving platform and it will move along with that platform, and also retain ability to walk around upon that platform. Deleting that platform should not delete the character, it will stay withing the room. Saving a platform as a scene file, or duplicating it should also not use the parented character, as logically it does not belong to platform and its contents (if it had any).
 
 
 ---------------------------------------------------------
