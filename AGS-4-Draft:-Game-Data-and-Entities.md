@@ -49,7 +49,7 @@ The game system should be organized so that it might be possible to have game lo
 -- Entity relations
 ---------------------------------------------------------
 
-**FIXME: this whole section must be reviewed and rewritten, as the subject was not thought through very well.**
+**FIXME: this whole section must be reviewed and rewritten, as the subject is not explained very well.**
 
 Two basic entity relations are *ownership* and *parentship*.<br>
 
