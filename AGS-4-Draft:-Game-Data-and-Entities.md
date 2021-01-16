@@ -49,6 +49,8 @@ The game system should be organized so that it might be possible to have game lo
 -- Entity relations
 ---------------------------------------------------------
 
+**FIXME** this whole section must be reviewed and rewritten, as the subject was not thought through very well.
+
 Two basic entity relations are *ownership* and *parentship*.<br>
 
 Ownership affects the entity lifetime and serialization. Subjects are destroyed if owner was destroyed. By default subjects are also serialized when owner is serialized.<br>
