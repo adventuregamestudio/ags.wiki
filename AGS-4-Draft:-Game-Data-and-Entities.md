@@ -117,7 +117,7 @@ TODO: how to support animations? E.g. Animation/Tween entity similar to AudioPla
     support advanced behavior: Walking, Speaking, etc<br>
 
 * Area, inherits Thing<br>
-    has size and shape<br>
+    has shape<br>
 
 * GUI, inherits InteractiveItem<br>
 
