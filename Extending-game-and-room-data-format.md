@@ -12,7 +12,7 @@ Each block starts with the following header:
 | bytes | meaning |
 |-|-|
 | 1 byte | > 0 is an old-style unsigned numeric ID;<br>0 = anticipate following string ID;<br>0xFF = indicates end of extension list. |
-| 16 bytes | string ID of an extension<br>(present only if numeric ID == 0). |
+| 16 bytes | string ID of an extension;<br>present only if numeric ID == 0, otherwise missing;<br>does not have to be null-terminated if 16-bytes long |
 | 8 bytes | length of extension data, in bytes. |
 | N bytes | extension data. |
 
