@@ -27,15 +27,15 @@ After the block is read the stream position supposed to be at (start + 25 + leng
 
 ### Adding new extension: in the Editor
 
-At the time of writing game data is serialized using DataFileWriter class. It provides helper method WriteExtension(), which accepts extension ID and a delegate function of type WriteExtensionProc. WriteExtension method already handles extension header, so your function only has to write extension data itself.
+At the time of writing game data is serialized using `DataFileWriter` class. It provides helper method `WriteExtension()`, which accepts extension ID and a delegate function of type `WriteExtensionProc`. `WriteExtension` method already handles extension header, so your function only has to write extension data itself.
 
-Room data is serialized in native code, by WriteRoomData() function. WriteBlock() function is called for each block, passing ID and function pointer of type PfnWriteBlock which suppose to write extension data itself.
+Room data is serialized in native code, by `WriteRoomData()` function. `WriteBlock()` function is called for each block, passing ID and function pointer of type `PfnWriteBlock` which suppose to write extension data itself.
 
 ### Adding new extension: in the Engine
 
-Game extensions are currently read in ReadGameData() function, where optional extension list is parsed and ReadExtBlock() function is called for each block. Inside it checks provided block ID and determines what to read next.
+Game extensions are currently read in `ReadGameData()` function, where optional extension list is parsed and `ReadExtBlock()` function is called for each block. Inside it checks provided block ID and determines what to read next.
 
-Room extensions are read in ReadRoomData() function, ReadRoomBlock() is called for each block. Inside it checks provided block ID and calls one of the dedicated functions which read particular data. Note that room format supports both numeric ID (> 0) and string IDs (in which case numeric ID == 0).
+Room extensions are read in `ReadRoomData()` function, `ReadRoomBlock()` is called for each block. Inside it checks provided block ID and calls one of the dedicated functions which read particular data. Note that room format supports both numeric ID (> 0) and string IDs (in which case numeric ID == 0).
 
 ### See also
 
