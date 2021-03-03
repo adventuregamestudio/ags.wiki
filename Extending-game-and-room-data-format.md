@@ -25,6 +25,8 @@ If end of file is found earlier that is considered an error.
 
 After the block is read the stream position supposed to be at (start + 25 + length of data), where "start" is a first byte of the block header. If it's further - the engine stops reading with error. If it's not far enough - the engine logs a warning and skips remaining bytes.
 
+---
+
 ### Adding new extension: in the Editor
 
 At the time of writing game data is serialized using `DataFileWriter` class. It provides helper method `WriteExtension()`, which accepts extension ID and a delegate function of type `WriteExtensionProc`. `WriteExtension` method already handles extension header, so your function only has to write extension data itself.
@@ -36,6 +38,8 @@ Room data is serialized in native code, by `WriteRoomData()` function. `WriteBlo
 Game extensions are currently read in `ReadGameData()` function, where optional extension list is parsed and `ReadExtBlock()` function is called for each block. Inside it checks provided block ID and determines what to read next.
 
 Room extensions are read in `ReadRoomData()` function, `ReadRoomBlock()` is called for each block. Inside it checks provided block ID and calls one of the dedicated functions which read particular data. Note that room format supports both numeric ID (> 0) and string IDs (in which case numeric ID == 0).
+
+---
 
 ### See also
 
