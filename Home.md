@@ -4,6 +4,8 @@
 
 * [[A quick guide to Script API]]
 
+* [[Extending game and room data format]]
+
 * [[Public release: procedure|Public release: procedure]]
 
 * [[Public release: contents|Public release: contents]]
