@@ -1,6 +1,7 @@
 ### Development and maintenance
-
 * [[Coding convention (C++)|https://github.com/adventuregamestudio/ags/wiki/AGS-Coding-Conventions-(Cpp)]]
+
+* [[Quick source code introduction]]
 
 * [[A quick guide to Script API]]
 
