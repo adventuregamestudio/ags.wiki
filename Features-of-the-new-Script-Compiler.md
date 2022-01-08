@@ -214,7 +214,9 @@ player.Say("Hello" " world");  // same as "Hello world"
 
 ## Backslash combinations in string literals
 
-The compiler currently recognizes `\a`, `\b`, `\e` (escape char), `\f`, `\n`, `\r`, `\t`, and `\v`, as well as the customary `[`.
+The compiler currently recognizes `\'`,`\"`,`\?`,`\\`,`\a`, `\b`, `\e` (escape char), `\f`, `\n`, `\r`, `\t`, and `\v`, as well as the customary `[`.
+
+The compiler recognizes numeric character notations starting with `\0` … `\7` (octals) as well as notations starting with `\0x` (hexadecimals).
 
 
 # Unintended fall through a `switch` case, `fallthrough;` statement, dead end detection
