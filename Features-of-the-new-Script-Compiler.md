@@ -6,6 +6,24 @@
 - A lot of error messages concern two code spots. In many cases the compiler will stop at the first spot and pinpoint the second spot in the message. For instance, if a function header doesn't match another function header, the compiler will stop at the first header and pinpoint where that other header is in the message.
 - The compiler will sometimes emit warnings. Warnings don't halt a compiler run.
 
+## Auto pointering
+
+When a variable is declared as a `managed` type, then the compiler _knows_ that it must be a pointer variable because non-pointers to managed types are illegal. (See below for one big exception to this rule.) If you forget the "*" in these cases, then the compiler will happily imply it and carry on compiling. For instance, in the example below, `Var1`, `Var2`, and `W` will be implied to have the type `Weapon *` because `Weapon`  is a `managed` struct.
+```
+managed struct Weapon
+{
+		int A;
+} Var1;
+     
+Weapon Var2;
+     
+function Foo(Weapon W)
+{ … }
+```
+In practice, this means that you can get away with omitting nearly all the pointer symbols in your AGS code.
+
+The big exception is `import` declarations. In import declarations, it _is_ legal to declare `managed struct`s  that aren't pointers, and automatically generated AGS code will actually do that, so the compiler does _not_ imply any `*` for things that are declared `import`. Any pointers must be explicitly written out in import declarations.
+
 #  Extensions to the type system
 
 ## Structs
@@ -92,6 +110,11 @@ __Extender syntax:__
 * Attribute `att2d` is processed in the same way as `att2a`is (i.e., the compiler declares `import float S::get_att1d()`and `import void S::set_att1d(float)`)
 * Attribute `att2e` is processed in the same way as `att2b`is
 * Attribute `att2f` is processed in the same way as `att2c`is
+
+## Multi-dimensional non-dynamic arrays
+
+You can declare `int a[5, 3];` or equivalently, `int a[5][3];`. You can have any positive number of dimensions `int a[2][3][5][7][11];`.
+
 
 ## Import, export
 
