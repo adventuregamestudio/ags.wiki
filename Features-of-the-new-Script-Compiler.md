@@ -24,6 +24,13 @@ In practice, this means that you can get away with omitting nearly all the point
 
 The big exception is `import` declarations. In import declarations, it _is_ legal to declare `managed struct`s  that aren't pointers, and automatically generated AGS code will actually do that, so the compiler does _not_ imply any `*` for things that are declared `import`. Any pointers must be explicitly written out in import declarations.
 
+
+## Compile-time evaluations
+
+The compiler will evaluate integer or float expressions at compile time. Whenever the compiler expects a constant, it will accept an expression, too, provided that it can evaluate that expression at compile-time.
+
+`int Weapons[7 * 9 + 1];`
+
 #  Extensions to the type system
 
 ## Structs
