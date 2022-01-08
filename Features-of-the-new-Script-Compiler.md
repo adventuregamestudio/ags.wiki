@@ -1,10 +1,16 @@
 # Note, this is work in progress. I'm currently actively working on it. It will change fast.
 
+# Extensions to the compiling process
+
+- Every open delimiter must be closed with a matching close delimiter. This is checked right at the scanning stage. 
+- A lot of error messages concern two code spots. In many cases the compiler will stop at the first spot and pinpoint the second spot in the message. For instance, if a function header doesn't match another function header, the compiler will stop at the first header and pinpoint where that other header is in the message.
+- The compiler will sometimes emit warnings. Warnings don't halt a compiler run.
+
 #  Extensions to the type system
 
 ## Structs
 
-`Struct`s can contain variables that are other `struct`s In this case, `managed struct`s can only be included via pointers; non-managed structs may **not** be included via pointers.
+`struct`s can contain variables that are other `struct`s In this case, `managed struct`s can only be included via pointers; non-managed structs may **not** be included via pointers.
 
 ```
 struct Pair { 
@@ -198,7 +204,20 @@ Just as in the old compiler, it's still illegal to use a naked `;` as a statemen
 
 If `a` is a dynamic array, then `a.Length` will return the number of elements that were allocated to it. 
 
-# Unintended fall through a `switch` case, `fallthrough;` statement, dead end detection
+
+## Concatenated string literals
+
+String literals that are next to each other (separated only by whitespace) are treated as if they were one concatenated string literal.
+```
+player.Say("Hello" " world");  // same as "Hello world"
+```
+
+## Backslash combinations in string literals
+
+The compiler currently recognizes `\a`, `\b`, `\e` (escape char), `\f`, `\n`, `\r`, `\t`, and `\v`, as well as the customary `[`.
+
+
+#Unintended fall through a `switch` case, `fallthrough;` statement, dead end detection
 
 The compiler tries to find out whether code execution falls through the end of a non-empty case into the next case.
 ```
