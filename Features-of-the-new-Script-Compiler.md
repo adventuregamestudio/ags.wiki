@@ -61,9 +61,9 @@ attribute float att2c(static struct S);
 
 When an attribute of a non-array type is encountered, e.g., `att1a`, then the compiler declares internally the  functions `import float S::get_att1a()` -- the so-called "getter" of the attribute -- and `import void S::set_att1a(float)` -- the so-called "setter" of the attribute. After this declaration, the compiler can't distinguish the situation from a situation where these functions have been declared "manually" with a forward declaration (see below, section "Functions").
 
-The attribute functions are automatically declared as "import" functions.
+All getters and setters are automatically declared as "import" functions.
 
-When a "readonly" attribute is encountered, the compiler will only declare its getter function, not its setter function. 
+When a "readonly" attribute is encountered, the compiler will only declare its getter, not its setter. 
 
 __Extender syntax:__ 
 * Attribute `att1d` is processed in the same way as `att1a`is (i.e., the compiler declares `import float S::get_att1d()`and `import void S::set_att1d(float)`)
@@ -79,6 +79,13 @@ float S::get_att1a()
 ```
 
 Or, you can use the function header `float get_att1a(this S) { … }`
+
+Attributes of array types, e.g., `att2a`, declare the getter `float S::geti_att2a(int)` and setter `void S::seti_att2a(int)`.
+
+__Extender syntax:__ 
+* Attribute `att2d` is processed in the same way as `att2a`is (i.e., the compiler declares `import float S::get_att1d()`and `import void S::set_att1d(float)`)
+* Attribute `att2e` is processed in the same way as `att2b`is
+* Attribute `att2f` is processed in the same way as `att2c`is
 
 ## Import, export
 
@@ -147,4 +154,15 @@ A function header is compatible to this "known information" if it:
 * The linking type of "known information" may differ from the linking type of the current function header. That is, a global function may be re-declared as `import` etc. In this case, the linking type of "known information" becomes the highest linking type mentioned so far. So when any of the function headers declare the function to be `import` then the function is import.
 
 
+## Enums
 
+Immediately after an `enum` definition, you can define global variables that have the type of the enum:
+
+```
+enum TrafficLightColour
+{
+    red,
+    amber,
+    green,
+} col1;
+```
