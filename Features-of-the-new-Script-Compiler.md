@@ -34,6 +34,52 @@ managed struct Pair
 } * pair1;
 ```
 
+
+## Attributes
+
+Declaration:
+```
+struct S 
+{
+    attribute float att1a;
+    readonly attribute float att1b;
+    static attribute float att1c;
+
+    attribute float att2a[];
+    readonly attribute float att2b[];
+    static attribute float att2c;
+};
+
+attribute float att1d (this struct S);
+readonly attribute float att1e (this struct S);
+attribute float att1f(static struct S);
+
+attribute float att2a[](this struct S);
+readonly attribute float att2b[](this struct S);
+attribute float att2c(static struct S);
+```
+
+When an attribute of a non-array type is encountered, e.g., `att1a`, then the compiler declares internally the  functions `import float S::get_att1a()` -- the so-called "getter" of the attribute -- and `import void S::set_att1a(float)` -- the so-called "setter" of the attribute. After this declaration, the compiler can't distinguish the situation from a situation where these functions have been declared "manually" with a forward declaration (see below, section "Functions").
+
+The attribute functions are automatically declared as "import" functions.
+
+When a "readonly" attribute is encountered, the compiler will only declare its getter function, not its setter function. 
+
+__Extender syntax:__ 
+* Attribute `att1d` is processed in the same way as `att1a`is (i.e., the compiler declares `import float S::get_att1d()`and `import void S::set_att1d(float)`)
+* Attribute `att1e` is processed in the same way as `att1b`is
+* Attribute `att1f` is processed in the same way as `att1c`is
+
+In all cases, you are still obliged to define the respective functions with body. You can do that with a definition below even if the definition is in the same module as the attribute.
+```
+float S::get_att1a()
+{
+    …
+}
+```
+
+Or, you can use the function header `float get_att1a(this S) { … }`
+
 ## Import, export
 
 There are two linking categories that entities can have that are outside of functions:
