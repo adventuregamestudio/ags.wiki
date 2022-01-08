@@ -157,7 +157,7 @@ A function header is compatible to this "known information" if it:
     * Exception, for reasons of compatibility: If a body follows the function header then the function header may either name __all__ the defaults that "known information" has or __none__ of them
     * Exception, for reasons of compatibility: `float` parameters may have the default `0`, which will result in a warning. For all other purposes, including compatibility, this is treated as `0.0`. Similarly, a `0` default for `String` or managed parameters is treated as `null`
 * If a body follows the function header then some parameters may be declared `readonly`. `readonly` parameters cannot be modified within the function body. Known information doesn't keep track of `readonly`, so the function header is compatible no matter what `readonly` parameters there are.
-* The linking type of "known information" may differ from the linking type of the current function header. That is, a global function may be re-declared as `import` etc. In this case, the linking type of "known information" becomes the highest linking type mentioned so far. So when any of the function headers declare the function to be `import` then the function is import.
+* The linking type of "known information" may differ from the linking type of the current function header. That is, a global function may be re-declared as `import` etc. In this case, the linking type of "known information" becomes the highest linking type mentioned. So when any of the function headers declare the function to be `import` then the function is import.
 
 
 ## Enums
