@@ -255,8 +255,17 @@ The compiler currently recognizes `\'`, `\"`, `\?`, `\\`, `\a`, `\b`, `\e` (esca
 
 The compiler recognizes numeric character notations starting with `\0` … `\7` (octals) as well as notations starting with `\0x` (hexadecimals).
 
+# Extensions to statements
 
-# Unintended fall through a `switch` case, `fallthrough;` statement, dead end detection
+## Compile-time constants
+
+Declarations that begin with `const` define compile-time constants.  Currently, `int` and `float` are possible. For instance, `const int i = 5 + 3;` declares that `i` is synonymous to the integer value 8. __No code is generated at this point__, this is only tracked in the symbol table, Whenever `i` is found in the code from this point onwards until `i` gets out of scope, it is treated as if an 8 was written there. 
+
+In contrast, declarations that begin with `readonly` define variables __that are allocated__ at that point at that time. For instance, when `readonly int i = 5 + 3;` is encountered outside of functions, then bytes are allocated in global space for the variable `i` and loaded with the integer 8. The compiler will see to it that the variable is not changed. But it might still be changed behind-the-scenes, for instance if this variable is exported and then imported in another module where it is NOT declared `readonly`.
+
+__Note:__ If a declaration begins with `const string`, then it isn't interpreted as a compile-time-constant. Instead it is interpreted as a declaration of a variable that has the special type `const string`. (Since variables of all kinds of type `string` have been deprecated for years, you probably don't want to do this.)
+
+## Unintended fall through a `switch` case, `fallthrough;` statement, dead end detection
 
 The compiler tries to find out whether code execution falls through the end of a non-empty case into the next case.
 ```
