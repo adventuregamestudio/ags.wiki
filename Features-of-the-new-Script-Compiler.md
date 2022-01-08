@@ -111,7 +111,7 @@ float S::get_att1a()
 
 Or, you can use the function header `float get_att1a(this S) { … }`
 
-Attributes of array types, e.g., `att2a`, declare the getter `float S::geti_att2a(int)` and setter `void S::seti_att2a(int)`.
+Attributes of array types, e.g., `att2a`, declare the getter `float S::geti_att2a(int)` and setter `void S::seti_att2a(int, float)`.
 
 __Extender syntax:__ 
 * Attribute `att2d` is processed in the same way as `att2a`is (i.e., the compiler declares `import float S::get_att1d()`and `import void S::set_att1d(float)`)
