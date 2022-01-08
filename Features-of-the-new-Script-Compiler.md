@@ -125,7 +125,7 @@ You can declare `int a[5, 3];` or equivalently, `int a[5][3];`. You can have any
 
 ## Import, export
 
-There are two linking categories that entities can have that are outside of functions:
+There are two linking categories that those entities can have that are outside of functions:
 
 3.. `import` (this declaration has the `import` keyword)
 
