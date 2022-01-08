@@ -34,6 +34,31 @@ managed struct Pair
 } * pair1;
 ```
 
+## Import, export
+
+There are two linking categories that entities can have that are outside of functions:
+
+3.. `import` (this declaration has the `import` keyword)
+
+2.. global (this declaration occurs outside of function bodies and does not have the `import` keyword)
+
+
+These categories form a precedence: A global declaration supersedes an `import` declaration.
+
+This isn't an edge case. It's the usual run of things when header files and code files interoperate. 
+- In the header file of a module X, a variable is declared as `import`, e.g., `import int var;`
+- The code of module X file re-declares the variable to be global, e.g., `int var;`
+- Also in the code file, there's an `export` statement, e.g., `export var;`
+
+So
+- When this module X is compiled, this results in the __exported__ variable `var`.
+- When other modules are compiled, the header file of module X is prepended to them. This results in an __imported__ variable `var`.
+
+From the point of view of the compiler, a variable may be defined multiple times. The compiler accepts a re-definition of a variable that is identical in all aspects except for the linking category and that "upgrades" the linking category. 
+
+Variables outside of functions can be re-declared as long as they are identical in all aspects except for the linking category and they "upgrade" the linking category.
+
+
 ## Functions
 Functions can now be defined in any sequence. So you can reference a function first and define it afterwards. This makes recursive algorithms much easier to code.
 
@@ -59,5 +84,21 @@ Rules for forward declarations:
 - Forward declarations need to have the `import` keyword only when the function is imported or generally, when it needs to be available in other modules. 
     - This means specifically, if the forward declaration is in a header file then it should have the `import` modifier.
     - If you have a `struct` declaration in a code file (.asc file) and if that `struct` has functions then it makes sense to declare the function headers without the `import` keyword. The `struct` is only going to be used within the module, so its functions will also only be used within the module. (Say what you mean)
+
+## Compatibility of re-declared functions
+
+A function may have multiple forward definitions and at most one definition with body. The compiler reads all the function headers and keeps track of the "known information" about the function. If a function header is incompatible to the "known information" then this is flagged as an error.
+
+A function header is compatible to this "known information" if it:
+* has the same return type
+* has the same number of parameters
+    * The header must be variadic if and only if known information has it that the function is variadic
+* the type of the n-th parameter of the function header is the same as the type of the n-th parameter of known information
+* when the n-th parameter of known information has a default `X` then the n-th parameter of the function header has the same default `X` and vice versa
+    * Exception, for reasons of compatibility: If a body follows the function header then the function header may either name __all__ the defaults that "known information" has or __none__ of them
+    * Exception, for reasons of compatibility: `float` parameters may have the default `0`, which will result in a warning. For all other purposes, including compatibility, this is treated as `0.0`. Similarly, a `0` default for `String` or managed parameters is treated as `null`
+* If a body follows the function header then some parameters may be declared `readonly`. Known information doesn't keep track of `readonly`, so the function header is compatible no matter what `readonly` parameters there are.
+* The linking type of "known information" may differ from the linking type of the current function header. That is, a global function may be re-declared as `import` etc. In this case, the linking type of "known information" becomes the highest linking type mentioned so far
+
 
 
