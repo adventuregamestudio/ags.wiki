@@ -217,7 +217,7 @@ player.Say("Hello" " world");  // same as "Hello world"
 The compiler currently recognizes `\a`, `\b`, `\e` (escape char), `\f`, `\n`, `\r`, `\t`, and `\v`, as well as the customary `[`.
 
 
-#Unintended fall through a `switch` case, `fallthrough;` statement, dead end detection
+# Unintended fall through a `switch` case, `fallthrough;` statement, dead end detection
 
 The compiler tries to find out whether code execution falls through the end of a non-empty case into the next case.
 ```
