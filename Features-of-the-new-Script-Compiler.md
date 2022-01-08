@@ -231,6 +231,12 @@ In contrast, the old compiler only accepted a function call or an assignment as 
 
 Just as in the old compiler, it's still illegal to use a naked `;` as a statement, so the notorious code `while(i != 0);` will yield a compiler error instead of an endless loop at runtime. 
 
+## Function calls as partial expressions:
+
+If a function call yields a managed object, you can continue and use this object. For instance, you can continue with `.` and a component of the object. `foo(bar).baz`. (AFAIK, the old compiler didn't do this.)
+
+Sequences such as `a.b.c[17 * d].e[f]` may now be arbitrarily long. (AFAIK, the old compiler had a limit on the number of symbols that make up such a term.)
+
 ## Pseudo attributes
 
 If `a` is a dynamic array, then `a.Length` will return the number of elements that were allocated to it. 
