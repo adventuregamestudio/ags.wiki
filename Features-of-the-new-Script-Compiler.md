@@ -92,7 +92,7 @@ A function may have multiple forward definitions and at most one definition with
 A function header is compatible to this "known information" if it:
 * has the same return type
 * has the same number of parameters
-    * The header must be variadic if and only if known information has it that the function is variadic
+    * The parameter list must end on '...', i.e., the function must be declared as "variadic" if and only if known information has it that the function is variadic.
 * the type of the n-th parameter of the function header is the same as the type of the n-th parameter of known information
 * when the n-th parameter of known information has a default `X` then the n-th parameter of the function header has the same default `X` and vice versa
     * Exception, for reasons of compatibility: If a body follows the function header then the function header may either name __all__ the defaults that "known information" has or __none__ of them
