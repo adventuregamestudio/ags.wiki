@@ -27,7 +27,7 @@ The big exception is `import` declarations. In import declarations, it _is_ lega
 
 ## Compile-time evaluations
 
-The compiler will evaluate integer or float expressions at compile time. Whenever the compiler expects a constant, it will accept an expression, too, provided that it can evaluate that expression at compile-time.
+The compiler will evaluate integer or float expressions at compile time whenever it knows their arguments. Whenever the compiler expects a constant, it will accept an expression, too, provided that it can evaluate that expression at compile-time.
 
 `int Weapons[7 * 9 + 1];`
 
