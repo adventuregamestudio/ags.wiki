@@ -193,3 +193,49 @@ You can use any expression with an appended `;` as a statement, just as in `C` o
 In contrast, the old compiler only accepted a function call or an assignment as an expression statement (where `var++;` was an assignment for the old compiler). This causes problems when we have statements such as `++var;` that should be legal but don't end on an assignment symbol. 
 
 Just as in the old compiler, it's still illegal to use a naked `;` as a statement, so the notorious code `while(i != 0);` will yield a compiler error instead of an endless loop at runtime. 
+
+## Pseudo attributes
+
+If `a` is a dynamic array, then `a.Length` will return the number of elements that were allocated to it. 
+
+# Unintended fall through a `switch` case, `fallthrough;` statement, dead end detection
+
+The compiler tries to find out whether code execution falls through the end of a non-empty case into the next case.
+```
+switch(inventory_item)
+{
+default:
+    player.Say("I can't use this thing this way."); // fall through, will yield a warning
+case iCup:
+    player.Say("Putting the cup onto the table.");
+    …
+}
+```
+
+Such fall through is usually unintended (a `break;` is missing). So the compiler warns when it detects the situation. In order to shut up the warning and declare that the fall through is intended, you can code `fallthrough;` immediately in front of the next case.
+```
+default:
+    player.Say("I can't use this thing this way.");
+    fallthrough; 
+case iCup:
+    …
+```
+
+The compiler will try to detect whether statements can't be reached, e.g., because a `break;` preceded them. This will yield a warning.
+```
+function squared(int i)
+{
+    return i * i;
+    if (i > 5000)    // can't be reached
+        …
+}
+```
+
+The compiler will try to detect whether the end of a function body can be reached when the function has a return type that isn't `int`. In this case, a default integer `0` would be returned which doesn't match the return type.
+```
+float squared (float f)
+{
+    float result = f * f;
+} // control flow can reach the body of 'squared'
+```
+
