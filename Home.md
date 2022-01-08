@@ -28,3 +28,5 @@
 ### Tools
 
 * [agsutils](https://github.com/rofl0r/agsutils) - unpack/repack game data, disassemble and assemble game scripts.
+
+* [[Features of the new Script Compiler|Features of the new Script Compiler]]
