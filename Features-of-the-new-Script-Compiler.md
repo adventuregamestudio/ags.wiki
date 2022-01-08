@@ -81,9 +81,9 @@ Rules for forward declarations:
 - Parameters needn't be named `int a(int, float);`
 - If you do name the parameters in forward declarations, the names are immaterial. `int a(int b, float c);`
 - You can have any number of forward declarations as long as they are compatible with each other and with the function declaration where the body follows (see below). Each function may only be defined once with body.
-- Forward declarations need to have the `import` keyword only when the function is imported or generally, when it needs to be available in other modules. 
+- Forward declarations need to have the `import` keyword only when the function  needs to be available in other modules. 
     - This means specifically, if the forward declaration is in a header file then it should have the `import` modifier.
-    - If you have a `struct` declaration in a code file (.asc file) and if that `struct` has functions then it makes sense to declare the function headers without the `import` keyword. The `struct` is only going to be used within the module, so its functions will also only be used within the module. (Say what you mean)
+    - If you have a `struct` declaration in a code file (.asc file) and if that `struct` has functions then it makes sense to declare the function headers without the `import` keyword. The `struct` is only going to be used within the module, so its functions will also only be used within the module. (“Say what you mean” principle)
 
 ## Compatibility of re-declared functions
 
@@ -97,7 +97,7 @@ A function header is compatible to this "known information" if it:
 * when the n-th parameter of known information has a default `X` then the n-th parameter of the function header has the same default `X` and vice versa
     * Exception, for reasons of compatibility: If a body follows the function header then the function header may either name __all__ the defaults that "known information" has or __none__ of them
     * Exception, for reasons of compatibility: `float` parameters may have the default `0`, which will result in a warning. For all other purposes, including compatibility, this is treated as `0.0`. Similarly, a `0` default for `String` or managed parameters is treated as `null`
-* If a body follows the function header then some parameters may be declared `readonly`. Known information doesn't keep track of `readonly`, so the function header is compatible no matter what `readonly` parameters there are.
+* If a body follows the function header then some parameters may be declared `readonly`. `readonly` parameters cannot be modified within the function body. Known information doesn't keep track of `readonly`, so the function header is compatible no matter what `readonly` parameters there are.
 * The linking type of "known information" may differ from the linking type of the current function header. That is, a global function may be re-declared as `import` etc. In this case, the linking type of "known information" becomes the highest linking type mentioned so far
 
 
