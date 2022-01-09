@@ -1,5 +1,3 @@
-__Note, this is work in progress. I'm currently actively working on it. It will change fast.__ [PGB]
-
 Contents:
 - [Extensions to the compiling process](https://github.com/adventuregamestudio/ags/wiki/Features-of-the-new-Script-Compiler/#user-content-extensions-to-the-compiling-process)
 - [Extensions to the type system](https://github.com/adventuregamestudio/ags/wiki/Features-of-the-new-Script-Compiler/#extensions-to-the-type-system)
