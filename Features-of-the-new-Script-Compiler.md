@@ -326,7 +326,7 @@ The compiler will try to detect whether the end of a function body can be reache
 float squared (float f)
 {
     float result = f * f;
-} // control flow can reach the body of 'squared'
+} // control flow can reach the closing brace of 'squared' which is an error.
 ```
 
 ## Local variable definitions can hide existing definitions.
