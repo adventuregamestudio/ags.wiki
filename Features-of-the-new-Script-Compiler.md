@@ -313,3 +313,29 @@ float squared (float f)
 } // control flow can reach the body of 'squared'
 ```
 
+## Local variable definitions can hide existing definitions.
+
+This only pertains to __local__ variables, i.e., variables that are declared within a function. 
+
+Within a pair of braces `{ … }` you can declare a local variable that has the same name as an already existing variable. Then this new definition will be valid within the pair of braces. Whenever the variable name is referenced within the braces, it will be interpreted to refer to this new definition. There's no way of referencing the old definition while the new definition is in scope, so the new definition "hides" the old definition.
+
+When the closing brace is encountered, the new definition goes out of scope and the old definition will "reappear".
+
+This will also work for variable declarations at the start of the parenthesized list oi a `for` statement. Those variables are valid within the `for` statement and hide any variables that have the same name.
+
+## Implied `this` in struct functions
+
+When you are in the body of a struct function and you use an identifier that can be interpreted as a component of `this` then `this.` will be implied. (The old compiler did not do this.)
+
+```
+struct Warrior
+{
+    int ArmorDamage;
+    import function Fight();
+}
+function ArmorDamage::Fight()
+{
+    if (ArmorDamage < 0)    // taken to mean 'if (this.ArmorDamage < 0)'
+}
+```
+        …
