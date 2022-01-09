@@ -10,7 +10,7 @@ Contents:
 # Extensions to the compiling process
 
 - Every open delimiter must be closed with a matching close delimiter. This is checked right at the scanning stage. 
-- A lot of error messages concern two code spots. In many cases the compiler will stop at the first spot and pinpoint the second spot in the message. For instance, if a function header doesn't match another function header, the compiler will stop at the first header and pinpoint where that other header is in the message.
+- A lot of error messages concern two code spots. In many cases the compiler will stop at the first spot and pinpoint the second spot in the message. For instance, if a function header doesn't match another function header, the compiler will stop at the first header and pinpoint in the message where that other header is.
 - The compiler will sometimes emit warnings. Warnings don't halt a compiler run.
 
 ## Auto pointering
