@@ -258,7 +258,7 @@ struct Warrior
     int ArmorDamage;
     import function Fight();
 }
-function ArmorDamage::Fight()
+function Warrior::Fight()
 {
     if (ArmorDamage < 0)    // taken to mean 'if (this.ArmorDamage < 0)'
         …
