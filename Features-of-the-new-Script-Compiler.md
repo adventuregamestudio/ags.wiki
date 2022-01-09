@@ -1,5 +1,12 @@
 # Note, this is work in progress. I'm currently actively working on it. It will change fast.
 
+Contents:
+- [Extensions to the compiling process](https://github.com/adventuregamestudio/ags/wiki/Features-of-the-new-Script-Compiler/#user-content-extensions-to-the-compiling-process)
+- [Extensions to the type system](https://github.com/adventuregamestudio/ags/wiki/Features-of-the-new-Script-Compiler/_edit#extensions-to-the-type-system)
+- [Extensions to expressions](https://github.com/adventuregamestudio/ags/wiki/Features-of-the-new-Script-Compiler/_edit#extensions-to-expressions)
+- [Extensions to statements](https://github.com/adventuregamestudio/ags/wiki/Features-of-the-new-Script-Compiler/_edit#extensions-to-statements)
+
+
 # Extensions to the compiling process
 
 - Every open delimiter must be closed with a matching close delimiter. This is checked right at the scanning stage. 
