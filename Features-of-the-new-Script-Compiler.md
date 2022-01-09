@@ -187,7 +187,7 @@ A function header is compatible to this "known information" if it:
 * when the n-th parameter of known information has a default `X` then the n-th parameter of the function header has the same default `X` and vice versa
     * Exception, for reasons of compatibility: If a body follows the function header then the function header may either name __all__ the defaults that "known information" has or __none__ of them
     * Exception, for reasons of compatibility: `float` parameters may have the default `0`, which will result in a warning. For all other purposes, including function header compatibility, this is treated as `0.0`. Similarly, a `0` default for `String` or managed parameters will yield a warning but be treated as `null` for the purposes of function header compatibility.
-* If a body follows the function header then some parameters may be declared `readonly`. `readonly` parameters cannot be modified within the function body. Known information doesn't keep track of `readonly`, so the function header is compatible no matter what `readonly` parameters there are.
+* If a body follows the function header then some parameters may be declared `readonly`. `readonly` parameters cannot be modified within the function body. Known information doesn't keep track of `readonly`, so wheather the function header is compatible doesn't depend on what `readonly` parameters there are.
 * The linking type of "known information" may differ from the linking type of the current function header. That is, a global function may be re-declared as `import` etc. In this case, the linking type of "known information" becomes the highest linking type mentioned. So when __any__ of the function headers declare the function to be global then the function is global.
 
 
