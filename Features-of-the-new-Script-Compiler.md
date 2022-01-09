@@ -85,7 +85,7 @@ struct S
 
     attribute float att2a[];
     readonly attribute float att2b[];
-    static attribute float att2c;
+    static attribute float att2c[];
 };
 
 attribute float att1d (this struct S);
@@ -94,7 +94,7 @@ attribute float att1f(static struct S);
 
 attribute float att2a[](this struct S);
 readonly attribute float att2b[](this struct S);
-attribute float att2c(static struct S);
+attribute float att2c[](static struct S);
 ```
 
 When an attribute of a non-array type is encountered, e.g., `att1a`, then the compiler declares internally the  functions `import float S::get_att1a()` -- the so-called "getter" of the attribute -- and `import void S::set_att1a(float)` -- the so-called "setter" of the attribute. After this declaration, the compiler can't distinguish the situation from a situation where these functions have been declared "manually" with a forward declaration (see below, section "Functions").
