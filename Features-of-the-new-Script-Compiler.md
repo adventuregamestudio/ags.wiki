@@ -152,9 +152,6 @@ So
 
 From the point of view of the compiler, a variable may be defined multiple times. The compiler accepts a re-definition of a variable that is identical in all aspects except for the linking category and that "upgrades" the linking category. 
 
-Variables outside of functions can be re-declared as long as they are identical in all aspects except for the linking category and they "upgrade" the linking category.
-
-
 ## Functions
 Functions can now be defined in any sequence. So you can reference a function first and define it afterwards. This makes recursive algorithms much easier to code.
 
