@@ -248,6 +248,22 @@ Sequences such as `a.b.c[17 * d].e[f]` may now be arbitrarily long. (AFAIK, the 
 
 If `a` is a dynamic array, then `a.Length` will return the number of elements that were allocated to it. 
 
+## Implied `this` in struct functions
+
+When you are in the body of a struct function and you use an identifier that can be interpreted as a component of `this` then `this.` will be implied. (The old compiler did not do this.)
+
+```
+struct Warrior
+{
+    int ArmorDamage;
+    import function Fight();
+}
+function ArmorDamage::Fight()
+{
+    if (ArmorDamage < 0)    // taken to mean 'if (this.ArmorDamage < 0)'
+        …
+}
+```
 
 ## Concatenated string literals
 
@@ -322,20 +338,3 @@ Within a pair of braces `{ … }` you can declare a local variable that has the 
 When the closing brace is encountered, the new definition goes out of scope and the old definition will "reappear".
 
 This will also work for variable declarations at the start of the parenthesized list oi a `for` statement. Those variables are valid within the `for` statement and hide any variables that have the same name.
-
-## Implied `this` in struct functions
-
-When you are in the body of a struct function and you use an identifier that can be interpreted as a component of `this` then `this.` will be implied. (The old compiler did not do this.)
-
-```
-struct Warrior
-{
-    int ArmorDamage;
-    import function Fight();
-}
-function ArmorDamage::Fight()
-{
-    if (ArmorDamage < 0)    // taken to mean 'if (this.ArmorDamage < 0)'
-}
-```
-        …
