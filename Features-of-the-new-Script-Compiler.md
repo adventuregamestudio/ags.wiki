@@ -229,7 +229,7 @@ When `i` is an integer expression, `~i` is calculated as the bitwise negation of
 
 ## Expressions as statements
 
-You can use any expression with an appended `;` as a statement, just as in `C` or `C#`. But this can lead to errors, so the compiler will only accept those expressions that have a side effect, defined to be either a function call, or an increment or decrement operation. This means that `7;` is illegal but both `i--;` and `--i;` are legal. 
+You can use any expression with an appended `;` as a statement, just as in `C` or `C#`. But this can lead to unintended mistakes, so the compiler will only accept those expressions that have a side effect, defined to be either a function call, or an increment or decrement operation. This means that `7;` is illegal but both `i--;` and `--i;` are legal. 
 
 In contrast, the old compiler only accepted a function call or an assignment as an expression statement (where `var++;` was an assignment for the old compiler). This causes problems when we have statements such as `++var;` that should be legal but don't end on an assignment symbol. 
 
