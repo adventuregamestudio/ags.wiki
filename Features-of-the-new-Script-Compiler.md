@@ -221,14 +221,6 @@ Now, `++` and `--` are parts of expressions, they are prepended or appended oper
 
 When `i` is an integer expression, `~i` is calculated as the bitwise negation of it: Each `1` bit is converted into a `0` bit and each `0` bit is converted into a `1` bit. This is just as in `C` or `C#`. As far as I know, the "old" compiler doesn't recognize the `~` operator. 
 
-## Expressions as statements
-
-You can use any expression with an appended `;` as a statement, just as in `C` or `C#`. But this can lead to unintended mistakes, so the compiler will only accept those expressions that have a side effect, defined to be either a function call, or an increment or decrement operation. This means that `7;` is illegal but both `i--;` and `--i;` are legal. 
-
-In contrast, the old compiler only accepted a function call or an assignment as an expression statement (where `var++;` was an assignment for the old compiler). This causes problems when we have statements such as `++var;` that should be legal but don't end on an assignment symbol. 
-
-Just as in the old compiler, it's still illegal to use a naked `;` as a statement, so the notorious code `while(i != 0);` will yield a compiler error instead of an endless loop at runtime. 
-
 ## Function calls as partial expressions:
 
 If a function call yields a managed object, you can continue and use this object. For instance, you can continue with `.` and a component of the object. `foo(bar).baz`. (AFAIK, the old compiler didn't do this.)
@@ -320,7 +312,7 @@ float squared (float f)
 } // control flow can reach the closing brace of 'squared' which is an error.
 ```
 
-## Local variable definitions can hide existing definitions.
+## Local variable definitions can hide existing definitions
 
 This only pertains to __local__ variables, i.e., variables that are declared within a function. 
 
@@ -329,3 +321,11 @@ Within a pair of braces `{ … }` you can declare a local variable that has the 
 When the closing brace is encountered, the new definition goes out of scope and the old definition will "reappear".
 
 This will also work for variable declarations at the start of the parenthesized list oi a `for` statement. Those variables are valid within the `for` statement and hide any variables that have the same name.
+
+## Expressions as statements
+
+You can use any expression with an appended `;` as a statement, just as in `C` or `C#`. But this can lead to unintended mistakes, so the compiler will only accept those expressions that have a side effect, defined to be either a function call, or an increment or decrement operation. This means that `7;` is illegal but both `i--;` and `--i;` are legal. 
+
+In contrast, the old compiler only accepted a function call or an assignment as an expression statement (where `var++;` was an assignment for the old compiler). This causes problems when we have statements such as `++var;` that should be legal but don't end on an assignment symbol. 
+
+Just as in the old compiler, it's still illegal to use a naked `;` as a statement, so the notorious code `while(i != 0);` will yield a compiler error instead of an endless loop at runtime. 
