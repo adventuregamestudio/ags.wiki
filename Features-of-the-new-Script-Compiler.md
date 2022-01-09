@@ -172,7 +172,7 @@ Rules for forward declarations:
 - You can have any number of forward declarations as long as they are compatible with each other and with the function declaration where the body follows (see below). Each function may only be defined once with body.
 - Forward declarations need to have the `import` keyword only when the function  needs to be available in other modules. 
     - This means specifically, if the forward declaration is in a header file then it should have the `import` modifier.
-    - If you have a `struct` declaration in a code file (.asc file) and if that `struct` has functions then it makes sense to declare the function headers without the `import` keyword. The `struct` is only going to be used within the module, so its functions will also only be used within the module. (“Say what you mean” principle)
+    - If you have a `struct` declaration in a code file (.asc file) and if that `struct` has functions then it makes sense to declare the function headers without the `import` keyword. The `struct` is only going to be used within the module, so its functions will also only be used within the module. (“Say what you mean” principle: Don't declare functions as `import` if they aren't actually supposed to be used that way.)
 - Any function header may name defaults for parameters. (In contrast, the old compiler only allowed defaults in forward declarations.) But the defaults in all the function headers must be “compatible” to each other (see the section below)
 
 ## Compatibility of re-declared functions
