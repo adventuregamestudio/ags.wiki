@@ -212,10 +212,10 @@ enum TrafficLightColour
 
 ## Ternaries
 
-* Standard form: `(x > 5) ? 1 : 2;` -- foo is set to `1` if `(x > 5)`, to `2` otherwise.
+* Standard form: `foo = (x > 5) ? 1 : 2;` means that foo is set to `1` if `(x > 5)`, to `2` otherwise.
 * Can leave out the second part of a ternary so that "?" and ":" go right next to each other. For instance,
 ```int foo = bar ?: 15; ``` 
-    In this case, if `bar` is  0 or `null` then the result is `15` else the result is `bar`. Handy for specifying a default in case a variable turns out to be 0 or `null`.  (This is the same functionality as the `??` operator in C#.)
+    This means that `foo` is normally set to `bar`, but if `bar` is  0 or `null` then foo is `15` instead. Particularly handy for specifying a default in case a pointer variable turns out to be `null`.  (This is the same functionality as the `??` operator in C#.)
 
 ## Increment, decrement operator
 
