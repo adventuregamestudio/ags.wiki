@@ -108,15 +108,9 @@ __Extender syntax:__
 * Attribute `att1e` is processed in the same way as `att1b`is
 * Attribute `att1f` is processed in the same way as `att1c`is
 
-In all cases, you are still obliged to define the respective functions with body. You can do that with a definition below even if the definition is in the same module as the attribute.
-```
-float S::get_att1a()
-{
-    …
-}
-```
+In all cases, you are still obliged to define the respective functions with body. You can do that with a definition below even if the definition is in the same module as the attribute `float S::get_att1a() { … }` (AFAIK, the old compiler didn't accept this.)
 
-Or, you can use the function header `float get_att1a(this S) { … }`
+Or, you can use extender notation `float get_att1a(this S) { … }`
 
 Attributes of array types, e.g., `att2a`, declare the getter `float S::geti_att2a(int)` and setter `void S::seti_att2a(int, float)`.
 
