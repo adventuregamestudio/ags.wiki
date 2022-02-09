@@ -54,4 +54,4 @@ See the platform-specific information mentioned in the README for more informati
 
 ## Continuous Integration
 
-AGS current has automated builds in a continuous integration system, if you want to use it too, after you fork, make sure you install the [Cirrus-CI APP on GitHub Marketplace](https://github.com/marketplace/cirrus-ci). After installing it, the repository should automatically build on every commit push on you account in Cirrus CI. We use Google Container Registry ([gcr.io](https://gcr.io)) for storing our CI built docker images.
+AGS current has automated builds in a continuous integration system, if you want to use it too, after you fork, make sure you install the [Cirrus-CI APP on GitHub Marketplace](https://github.com/marketplace/cirrus-ci). After installing it, the repository should automatically build on every commit push on your account in Cirrus CI. We use Google Container Registry ([gcr.io](https://gcr.io)) for storing our CI built docker images.
