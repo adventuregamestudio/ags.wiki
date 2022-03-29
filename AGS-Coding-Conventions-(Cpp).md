@@ -43,19 +43,19 @@ while (false)
 * After a comma:
 
 <pre>
-int a, b, c;
+    int a, b, c;
  
-function(a, b, c);
+    function(a, b, c);
 </pre>
 
 * After a semicolon, if there is more on that line (including comments):
 
 <pre>
-for (int i = 0; i < 42; ++i)
-{
-}
+    for (int i = 0; i &lt; 42; ++i)
+    {
+    }
  
-int id; // used to store the identification number
+    int id; // used to store the identification number
 </pre>
 
 ### Vertical Whitespace
@@ -89,7 +89,7 @@ if (a == 0)
 else
     DoSomethingElse();
 
-for (int i = 0; i < 10; ++i)
+for (int i = 0; i &lt; 10; ++i)
     NextIteration(i);
 
 // but...
@@ -108,7 +108,7 @@ In case of nested conditions or loops we also permit omitting braces but only if
 
 <pre>
 if (do_processing)
-    for (int i = 0; i < 10; ++i)
+    for (int i = 0; i &lt; 10; ++i)
         Process(i);
 </pre>
 
@@ -259,8 +259,8 @@ default:
 If a loop statement is left empty, it should be clear that this is the intention. In this case, the opening and closing braces may appear on the same line as the loop statement (typically with no space in-between). Alternately, you could use plain ';' or 'continue;' instead. This is to prevent confusion and promote code readability:
 
 <pre>
-for (int i = 0; i < 42; ++i) {}
-for (int i = 0; i < 42; ++i);
+for (int i = 0; i &lt; 42; ++i) {}
+for (int i = 0; i &lt; 42; ++i);
 while (UpdateGame()) continue;
 </pre>
 
