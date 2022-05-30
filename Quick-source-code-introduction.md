@@ -22,6 +22,7 @@ They have a close relationship with the binary data formats that the Editor and 
 - **`OSX`**: MacOS building instructions and specific files for shipping an `.app` game build.
 - **`Android`**: Android building instructions and project files.
 - **`iOS`**: iOS building instructions and project files.
+- **`Emscripten`** : The Web port of AGS, with build instructions, the HTML parts and how to debug
 - **`PSP`**: discontinued files to build the PSP port of the engine.
 
 **IDE and building**
