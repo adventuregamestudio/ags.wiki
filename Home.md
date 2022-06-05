@@ -1,3 +1,5 @@
+This wiki is a Knowledge Base for this project. If you are looking for the user manual, go to [ags-manual](https://github.com/adventuregamestudio/ags-manual).
+
 ### Development and maintenance
 * [[Coding convention (C++)|https://github.com/adventuregamestudio/ags/wiki/AGS-Coding-Conventions-(Cpp)]]
 
