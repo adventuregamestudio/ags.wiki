@@ -57,6 +57,23 @@ function Warrior::LooseHealh(int hp) {
 }
 ```
 
+## Attributes
+
+You can now have *extender attributes*, that is - custom attributes attached to existing types, including builtin types.
+
+Declaration examples:
+```
+attribute int AttrEx1(this struct S);
+readonly attribute float AttrEx2(this struct S);
+attribute float StaticAttrEx(static struct S);
+
+attribute float ArrayAttrEx1[](this struct S);
+readonly attribute float ArrayAttrEx2[](this struct S);
+attribute float StaticArrayAttrEx2[](static struct S);
+```
+
+In all cases, you are still obliged to define the respective `get_` and `set_` functions with body (`geti_` and `seti_` for array attributes).
+
 ## Arrays
 
 ### Multi-dimensional arrays
@@ -103,14 +120,28 @@ struct Pair {
 } pair1, pair2, pair3; // declares 3 global variables of type Pair
 ```
 ```
-enum TrafficLightColour
-{
+enum TrafficLightColour {
     red,
     amber,
     green,
 } col1, col2, col3; // declares 3 global variables of type TrafficLightColour
 ```
 
+## Functions
+
+Functions can now be defined in any order *within same script*. So you can reference a function first and define it afterwards. This makes recursive algorithms much easier to code.
+
+```
+int  Func1(int a) {
+    return 2 * Func2(a);    // uses Func2()
+}
+
+int Func2(int a) {    // defines Func2() and is below its first use (this used to be illegal)
+    // some code here
+}
+```
+
+You may still do forward declarations of a function, that is declare a function with `import` keyword before it is first used.
 
 ## Compile-time evaluations
 
@@ -121,7 +152,36 @@ int arr[7 * 9 + 1]; // the size of array will be calculated by compiler
 ```
 
 
-## New keywords
+## Keywords
+
+### Extended use of `const`
+
+`const` keyword now may be used to define compile-time constants, that is values that always stay the same. Only variable types allowed to be used with `const` are those that may be calculated at compile-time, that is: `int` and `float`.
+
+```
+const int MainMenuRoom = 301; // main menu room number
+const float PI = 3.14;
+```
+
+*NOTE:* there was also a `const string` type, and it is still supported, but that's a special case, and it defines a unmodifiable string pointer, which may point to any kind of strings: old-style `string`, new-style `String`, and char array (e.g. to `char text[100];`).
+
+### Extended use of `readonly`
+
+While `const` defines a compile-time constant, `readonly` defines a *runtime constant*. This means that the actual value may be determined at runtime, and be different each time, but the variable that stores it cannot be modified. You may have `readonly` global variables, local variables, function parameters, and struct attributes.
+
+Two most common uses of a readonly variable are function parameters and local variables. This works as a "failproof" method to ensure that they are only assigned, but are never changed within the function by programmer's mistake. For example:
+```
+function MyFunc(readonly int param) {
+    readonly int game_speed = GetGameSpeed(); // notice you can assign, but not change later
+    
+    param = 10; // compiler will error
+    game_speed = 100; // compiler will error
+}
+```
+
+**NOTE:** `readonly` only tags the variable as not-writeable, but it does not prevent the engine or another script from modifying it behind the scenes. For example, you may import a variable as `readonly` in one script module and as not `readonly` in another.
+
+`readonly` struct attributes have another meaning: that defines attributes that can only be read (have getters, but not setters). This is left unchanged since the older AGS script rules.
 
 ### `fallthrough` in `switch`
 
@@ -149,7 +209,7 @@ default:
 }
 ```
 
-## New operators
+## Operators
 
 ### Pre-Increment and pre-decrement operators
 
