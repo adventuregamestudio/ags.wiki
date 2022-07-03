@@ -1,4 +1,4 @@
-This is an end-user friendly reference of the new script compiler's features and script syntax changes. Base on the information from [[Features of the new Script Compiler|Features of the new Script Compiler]].
+This is an end-user friendly reference of the new script compiler's features and script syntax changes. Based on the information from [[Features of the new Script Compiler|Features of the new Script Compiler]].
 
 ## Structs
 
