@@ -80,7 +80,7 @@ For example, say we have a Character class. We pick out a CharacterInfo or Chara
 This is a bit more advanced than refactoring, but I'd put this here for the time being. I've been thinking on how to structure the data loading by the engine. Here's a draft proposal:
 
 - FileManager - maps virtual file location to physical one. Provides read/write streams (maybe uses physfs library).
-- LoadManager - threaded job manager that loads data by request; Requests are processed by queue and/or in parallel: synchronuously or asynchronuously.
+- LoadManager - threaded job manager that loads data by request; Requests are processed by queue and/or in parallel: synchronously or asynchronously.
 - ObjectLoader - helper class, controls loading data for game objects. Issues *complex* orders for the LoadManager: e.g. "Load View" would mean - cache all sprites and optionally cache frame sounds, "Load Character" would mean load all character's views, and so on.
 - ObjectCache - keeps loaded resources in memory and provides by request; orders ObjectLoader to get one if it's not available.
 
