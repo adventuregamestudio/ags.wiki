@@ -12,7 +12,7 @@ I propose following basic structure:
 1. **Engine**, aka "mainframe".
     - Purpose: creates other parts and connects them together. Startups and shuts down the whole thing.
     - API: getting other component interfaces; general init and shutdown.
-    - What's inside: 
+    - What's inside: initializes and shutdowns everything; reads backend/system events and passes them as "commands" to the Game in the way it can handle them.
     - Dependencies: System, Utils, Game engine, other components that it starts directly.
 2. **System.**
     - Purpose: provides interaction with the operating system.
@@ -27,7 +27,7 @@ I propose following basic structure:
     - Purpose: complete game behavior.
     - API: start and shutdown the game; advance a logical frame. Wholesome API for issuing commands and changing properties of the game and its objects,
         that may be called by the engine itself or connected to a script interpretor.
-    - What's inside: purely game logic, manipulates other things like graphics or audio using their respective APIs, but should not know or depend on anything about its exact surroundings (what OS, how it's presented on screen, and so on).
+    - What's inside: purely game logic, manipulates other things like graphics or audio using their respective APIs, but should not know or depend on anything about its exact surroundings (what OS, how it's presented on screen, and so on). Receives events from the engine and react to these.
     - Dependencies: System, Utils, Script VM, Graphics renderer, Media api, Filesystem api, else... 
 5. **Game data utils.**
     - Purpose: a collection of utilities related to game structures, but not relying on game logic.
