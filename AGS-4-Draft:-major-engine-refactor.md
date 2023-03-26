@@ -1,3 +1,5 @@
+### Summary
+
 The idea of a big refactor is as following: we theorize a number of components which the engine may be divided into, and then restructure the code into these components. For each component we try to define following:
  - its clear purpose and area of responsibility;
  - how would its interface and internal implementation would be separated; in other words, what would the component expose to the external users, and what keep private to itself;
@@ -26,8 +28,8 @@ I propose following basic structure:
     - API: start and shutdown the game; advance a logical frame. Wholesome API for issuing commands and changing properties of the game and its objects,
         that may be called by the engine itself or connected to a script interpretor.
     - What's inside: purely game logic, manipulates other things like graphics or audio using their respective APIs, but should not know or depend on anything about its exact surroundings (what OS, how it's presented on screen, and so on).
-    - Dependencies: System, Utils, Graphics renderer, Media api, Filesystem api, else... 
-5. **Game utils.**
+    - Dependencies: System, Utils, Script VM, Graphics renderer, Media api, Filesystem api, else... 
+5. **Game data utils.**
     - Purpose: a collection of utilities related to game structures, but not relying on game logic.
     - What's inside: game data serialization, conversion, and similar.
     - Dependencies: only Utils.
@@ -61,3 +63,27 @@ Proposed directory structure:
     - util - various utilities
 
     NOTE: other utilities may have separate dirs here, e.g. "fonts" (but not game logic - that goes to game subdirs)
+
+
+### Game data classes
+
+My experience working with AGS code showed that it may be inconvenient to have everything object-related in one class. For example: we might want to use a list of object's fields and their serialization in common format when writing stand-alone tools. If we use a "full" object class, we'll bring lots of dependencies along.
+
+For this reason, I propose to pick out structs with only object's properties and make them "public", so that anyone could use these. These structs will also be used in the serialization or any processing that requires only knowing object's fields. They will have only minimal methods, like ones that validate the set property values, and have no complex dependencies.
+
+Then come classes that are responsible for the runtime behavior (update, render). These may either inherit the "raw fields struct", or nest one, whatever is more convenient.
+
+For example, say we have a Character class. We pick out a CharacterInfo or CharacterData (etc) struct which contains the serializable fields. Character class would have this struct as a member. This is applicable to any object type.
+
+### Ideas on various managers
+
+This is a bit more advanced than refactoring, but I'd put this here for the time being. I've been thinking on how to structure the data loading by the engine. Here's a draft proposal:
+
+- FileManager - maps virtual file location to physical one. Provides read/write streams (maybe uses physfs library).
+- LoadManager - threaded job manager that loads data by request; Requests are processed by queue and/or in parallel: synchronuously or asynchronuously.
+- ObjectLoader - helper class, controls loading data for game objects. Issues *complex* orders for the LoadManager: e.g. "Load View" would mean - cache all sprites and optionally cache frame sounds, "Load Character" would mean load all character's views, and so on.
+- ObjectCache - keeps loaded resources in memory and provides by request; orders ObjectLoader to get one if it's not available.
+
+Then the object data retrieval chain would look like:
+
+```Engine -> ObjectCache -> ObjectLoader -> LoadManager -> FileManager```
