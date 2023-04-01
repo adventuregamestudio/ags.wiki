@@ -1,74 +1,70 @@
 ## Designating a public release
 
-Current project convention is that no particular version number is planned ahead.
-Instead, when the changes are pushed to master branch, an effort is made to keep the branch in semi-releasable state. This means, all changes should be self-sufficient in terms of implementation and already work on their own, regardless whether these changes complete a certain feature, or only part of it.
+We distinguish following kinds of public releases:
 
-The time of the next release may be determined by two reasons:
-* There is already an abundance of changes that could be interesting for end-user (new functionality, bug fixes, improvements);
-* A notable amount of time has passed and there are *any* notable changes; the period of time can be predetermined (e.g. 4-6 months).
+* Alpha: this is when the current wip version already has a significant list of new features that may be interesting for users, but it's not considered complete or bug free.
+* Beta: this is when the wip version is mostly feature complete, but is still in progress of testing, bug fixing, and improving existing functionality.
+* Release Candidate (RC): this is when the version is fully feature complete and stable, but we might still want to keep it in public testing for a short while.
+* Stable or Final: when the version is announced to be complete.
+* Patches: when there are more mistakes found in this version, or there's a critical need of improving perfomance of existing features.
 
-**NOTE:** code cleaning and refactoring might only influence the release decision when it noticeably improves the program performance.
+For each of those kinds we may have multiple public updates, identified with a 1-based number in the title. For example: Alpha 1, Alpha 2, Beta 1, Beta 2, and so forth. Only "Final" release is one of its kind. The Patches are named similarily (Patch 1, and on). There's no strict limit on how many updates can be in each stage (but if you are reaching high numbers, perhaps there are planning issues).
 
-## Release preparation procedure
+## Setting up a version
 
-1. Determine the version number for this release.
-2. Fork the release branch to work on finalizing the release.
-3. Adjust named constants in the code for the chosen version number.
-4. Make a beta release for public testing and gathering opinions.
-5. Apply fixes and minor improvements to reach a stable and usable program state.
-6. When ready, make final release.
+The base version is defined by 3 numbers: A.B.C, where A is major, B is minor and C is "release" version number. The full version includes the fourth number D, which we call "build". The *first three* numbers must stay the same during particular version development. But the fourth number must increment with *at least* every public release. It may be incremented in between public releases too if wanted, there's no restriction on this.
+There's no real connection between this fourth "build" number and the release type: it's being incremented continuously, not trying to match a public release title.
 
-### Determining the version number
+Because the version number is required in several places in the code (in the Engine, Editor, make scripts, and so on), we have a way of automatically updating this number everywhere at once. For this purpose there's a `version.json` file in the ags repository root, and a `Script/push_version.py` py script, which copies the data from `version.json` to where necessary.
 
-The new version number is determined depending on the quality and quantity of changes this new version contains. There is no strict formula here, but in general, if there are major features that add absolutely new functionality, then it is considered a "major" release, and the version should be equal to a previous public release version with major (second) number incremented, and minor (third) and build (fourth) numbers reset, for example:
+The contents of `version.json` are following:
 
-> 3.4.5.10 -> 3.5.0.0
+    "version": "A.B.C.D",
+    "versionFriendly": "A.B.C",
+    "versionSp": "",
+    "appID": ""
 
-If there are only minor changes, or just fixes, then the version is considered a "minor" release, and the version number should be equal to a previous release version with minor (third) number incremented, and build (fourth) number reset, for example:
+* "version" is the full 4-number version of the program;
+* "versionFriendly" is the base 3-number version of the program;
+* "versionSp" is the optional version subtitle (Alpha 1, Beta 2, Patch 3);
+* "appID" is the Editor's program GUID, currently used when installing on Windows using an installer program. This GUID must be kept same for each base version number and changed when any of the base 3 numbers change. This allows to install updates and patches over previous ones in the system. The GUID may be generated, we recommend using InnoSetup's GUID generation for this.
 
-> 3.4.5.10 -> 3.4.6.0
+After applying new data to `version.json`, run `Script/push_version.py` and these variables will be copied over to the source code files.
 
-**IMPORTANT:** if the new minor version was already in use during the development, serving to indicate WIP builds, and it was decided that the upcoming public release is going to be a minor one, then **the same minor version is kept** and only *the build number is incremented* once more to distinct the first public beta release from the latest development build, for example:
+Additionally, for the Editor you may want to update two fields in the code:
+1. AGS.Types.Version.AGS_EDITOR_DATE - displays the release date on the splash screen, and in the About dialog.
+2. AGS.Types.Version.IS_BETA_VERSION - if set, then user will receive a "This is BETA vesion" warning upon starting the Editor. Do not forget to reset this to `false` for the final relase!
 
-> 3.4.5.10 (alpha) -> 3.4.5.11 (beta 1)
+## Changelog
 
-### Forking the release branch
+The program's changelog is located in [Changes.txt](https://github.com/adventuregamestudio/ags/blob/master/Changes.txt) file.
 
-As soon as the dev team decided it is time to prepare a public release, a branch is forked from the top of the master branch. By convention the branch should be named **"release-X.X.X"** (where X.X.X are the first three version numbers).
+The rule for filling it currently is this:
+* Each version has its own dedicated changelist, which is written starting at least with the first public Alpha or Beta version, and is kept updated in-place as the development progresses towards the Final release. This changelist only names changes *compared with the previous stable release* (and not changes between Alpha and Beta updates).
+* After the Final release was made, each next Patch will have its own separate changelist.
 
-From that moment on all fixes and last improvements related to the release should be done in that branch.
-The further development, unrelated to this release, can be continued in the master branch at the same time.
+## Making a public release
 
-In the end, the release-X.X.X branch should be merged back into master, carrying over the released state, where applicable. Of course it is allowed to merge it to master several times if release preparations took longer than expected and you want to have those fixes in master immediately.
+1. Ensure that `version.json` has correct base version numbers.
+2. Increment the 4th version number (build number) for this release if it's not the first build for this version
+3. Add a version subtitle if it's Alpha, Beta, RC or Patch; for Final release leave the "versionSp" field empty.
+4. Run `Script/push_version.py`: that will copy the entered data to the respective project files.
+5. Update Changes.txt and Credits.txt if necessary.
+6. Make a commit with all these changes and push it to the remote AGS repository. We recommend to name such commits as "Updated build version (A.B.C.D)", but it's a mere formality.
+7. Go to the ["Releases"](https://github.com/adventuregamestudio/ags/releases) section of our repository's page on GitHub, and create a new release. The tag name should have a form `vA.B.C.D`, where A.B.C.D match the new release. Double check that you are creating this tag and release on a correct branch: it may be a master branch if you are developing there, or any of the previous "release-X.X.X" branches if you're making a patch, or a special branch. Write a brief description of this release, for example: list the changes since the last update, or post a link to the Changes.txt on corresponding branch.
+8. As soon as you created a new Release on the GitHub page, our build server will receive a command to make all necessary packages and attach them to this release. These attachments should be safe for users to download.
 
-**IMPORANT NOTE:** release branch should **NOT** be deleted. It should be kept to apply patches on it if such a need arises.
+## The release-X.X.X branch
 
-### Adjusting version-related constants in the code
+For each final release we create a "release-X.X.X" branch, where X.X.X are the first three version numbers.
 
-There are a number of constants in the Editor and the Engine code that may have connection to the release version in their names, such as those that define data format variant, script API version, etc.
-If added/altered during the development process, they may keep the WIP version number in their names. If the determined version number is different from the one used during development, then those constants may end up referencing a version that was never officially released.
+The time for creating this branch is decided by the future development plans: if there's a plan to start working on a next version as soon as current one reached Beta or Release Candidate stage, then the "release-X.X.X" branch may be created that early. In such case, current version will be finished on this branch, while the master branch will be free to begin working on a new one.
 
-This is not necessarily essential for all of them, but it is still recommended to adjust their names to match the actually released version if possible.
+If there's no hurry, then the release branch is created just before the Final release, or right after its done.
 
-The most important case is ScriptAPIVersion enumeration in the Editor, that determines available options for the "Script API level" and "compatibility level" game properties. If an incorrect WIP version number will be left there, it may confuse end-users and probably cause buggy behavior.
-Along with this enumeration, the following related macros also must be checked in the built-in script header in the Editor:
+Such branch is never deleted, and kept for the version maintenance and bug fixing. All the following patches to the particular version should be done on its branch.
 
-* SCRIPT_API_vXXX
-* SCRIPT_COMPAT_vXXX
-* STRICT_IN_vXXX
-
-where XXX is the number of the WIP version you had during development.
-
-After doing so you should also adjust AGS.Types.Settings.DEFAULT_SCRIPT_API constant, setting it equal to the latest API version.
-
-### Marking beta and release candidates
-
-There are two things you can do to emphasize the beta state of the released build.
-
-1. In the Editor set AGS.Types.Version.IS_BETA_VERSION variable to 'true' (do not forget to change it back to 'false' for the final relase).
-2. In the version.json script (in the repository root) assign the "versionSp" string to something around the lines of "Beta", "RC", and so on - this will add the same tag to the Editor installer and the distribution packages.
-
-### Final release checklist
+## Final release checklist
 
 1. Update the brief release information in the Editor (**WelcomePane.cs**). This is important for major releases, you can skip this for minor releases.
 2. Update **Changes.txt** using the Git history. The usual convention is to not mention internal changes, invisible to the end-user.
@@ -79,7 +75,8 @@ There are two things you can do to emphasize the beta state of the released buil
   * If it is a major release and/or has important changes, write "Upgrading to XXX" article (see existing ones for example)
   * Synchronize developer/contributors list in "Credits" article with Credits.txt
   * If using new non-code material from other contributors (game templates, icons, libraries etc) add them to the "Credits" article
-6. Double-check that **IS_BETA_VERSION** in AGS.Types.Version class of the Editor is "false".
-7. Do not forget to **increase the build (fourth) number in the version** one last time.
-8. Create a **new git tag** at the last commit belonging to this version development (e.g. "v3.4.5.12") and **mark it as "release"** on GitHub page.
-9. **Merge release branch to master**. Do **NOT** delete release branch.
+6. Update the template sources: make sure their are saved in the latest version of the Editor, do not use deprecated Script API, and their settings are matching new defaults.
+7. Double-check that **IS_BETA_VERSION** in AGS.Types.Version class of the Editor is "false".
+8. Do not forget to **increase the build (fourth) number in the version** one last time.
+9. If the "release-X.X.X" branch is not created yet, then create one.
+10. Create a new Release on GitHub page and **mark it as "Set as the latest release"**. Double check that you are creating this release on the corresponding "release-X.X.X" branch!
