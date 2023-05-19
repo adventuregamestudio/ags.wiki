@@ -56,6 +56,7 @@ Proposed directory structure:
     - system OR platform - handling system-specific operations
     - main OR engine - engine mainframe
     - script - script vm
+    - data - game data classes and serialization / conversion utils.
     - game - game logic ; aka game engine; may have subdirs for various game parts: room, gui, etc
     - gfx OR graphics - renderers, maybe gfx utils too; only related to generic gfx operations, no game logic whatsoever
     - audio - audio subsystem; only related to generic sound playback, no game logic whatsoever
@@ -64,6 +65,14 @@ Proposed directory structure:
 
     NOTE: other utilities may have separate dirs here, e.g. "fonts" (but not game logic - that goes to game subdirs)
 
+### Question of Common dir
+
+Historically the Common dir contained the C++ code that may be shared between the Engine and the Editor.
+As we plan to rewrite Editor and avoid having any C++ code there, we must decide whether to keep Common dir and what to have there.
+
+Supposedly, standalone tools written in C++ might still benefit from sharing a code with the Engine. On another hand, if the Engine's code is already separated into a structure as noted in previous chapter, that may already be enough, and further picking out of this code into some Common dir may become redundant.
+
+Hence the Common dir should go.
 
 ### Game data classes
 
