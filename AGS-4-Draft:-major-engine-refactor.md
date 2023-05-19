@@ -74,6 +74,8 @@ Supposedly, standalone tools written in C++ might still benefit from sharing a c
 
 Hence the Common dir should go.
 
+---
+
 ### Game data classes
 
 My experience working with AGS code showed that it may be inconvenient to have everything object-related in one class. For example: we might want to use a list of object's fields and their serialization in common format when writing stand-alone tools. If we use a "full" object class, we'll bring lots of dependencies along.
@@ -83,6 +85,59 @@ For this reason, I propose to pick out structs with only object's properties and
 Then come classes that are responsible for the runtime behavior (update, render). These may either inherit the "raw fields struct", or nest one, whatever is more convenient.
 
 For example, say we have a Character class. We pick out a CharacterInfo or CharacterData (etc) struct which contains the serializable fields. Character class would have this struct as a member. This is applicable to any object type.
+
+The data separation may look like the following code:
+```
+// Data exclusive to a (base) Entity component
+struct EntityData {
+   int ent_params;
+};
+
+// Data exclusive to a parent GUIControl component
+struct GUIControlData {
+   int control_params;
+};
+
+// Data exclusive to Button type
+struct ButtonData {
+   int button_params;
+};
+```
+
+Having that, the game logic classes may be designed like:
+```
+// GUIControl behavior class
+class GUIControl {
+   EntityData ent; // add basic entity params
+   GUIControlData guictrl; // add control params
+};
+
+// Button behavior class
+class Button : public GUIControl { // inherits all params
+    ButtonData but; // add button params
+};
+```
+
+Finally, if you need to have a "All button data" struct, e.g. in game compiler tool, or to pass around, you may have:
+```
+struct ButtonDataAll {
+   EntityData ent;
+   GUIControlData guictrl;
+   ButtonData but;
+};
+```
+
+Initializing a runtime Button class with pure data read from somewhere else:
+```
+void Button::SetData(const ButtonDataAll &butdata) {
+    // copy over "components"
+    ent = butdata.ent;
+    guictrl = butdata.guictrl;
+    but = butdata.but;
+}
+```
+
+---
 
 ### Ideas on various managers
 
