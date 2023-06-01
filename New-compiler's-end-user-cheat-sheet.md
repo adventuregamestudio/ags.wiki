@@ -21,7 +21,7 @@ managed struct ManagedStruct {
 };
 ```
 
-**IMPORTANT:** Currently there is still an engine limitation that prevents managed structs from containing other managed structs (pointers to structs) or managed arrays.
+**IMPORTANT:** Initially there have been an engine limitation that prevented managed structs from containing other managed structs (pointers to structs) or managed arrays. This limitation is now removed in the latest version of ags4 engine.
 
 ### Auto Pointers
 
