@@ -146,8 +146,13 @@ This is a bit more advanced than refactoring, but I'd put this here for the time
 - FileManager - maps virtual file location to physical one. Provides read/write streams (maybe uses physfs library).
 - LoadManager - threaded job manager that loads data by request; Requests are processed by queue and/or in parallel: synchronously or asynchronously.
 - ObjectLoader - helper class, controls loading data for game objects. Issues *complex* orders for the LoadManager: e.g. "Load View" would mean - cache all sprites and optionally cache frame sounds, "Load Character" would mean load all character's views, and so on.
-- ObjectCache - keeps loaded resources in memory and provides by request; orders ObjectLoader to get one if it's not available.
+- ObjectManager - contains ObjectCache (see below) and either contains or links to ObjectLoader. Keeps loaded resources in memory and provides by request; orders ObjectLoader to get one if it's not available. Stores resources in ObjectCache, which is configured in some way.
+- ObjectCache - a MRU cache, which stores resources and keeps them ordered according to their recent uses. Has a memory limit; when a new resources is put into the cache, the oldest ones (the ones that were not use longest) are freed until the total size of data in cache is not below limit again.
 
 Then the object data retrieval chain would look like:
 
-```Engine -> ObjectCache -> ObjectLoader -> LoadManager -> FileManager```
+```
+Engine -> ObjectManager -> ObjectLoader -> LoadManager -> FileManager
+                |
+           ObjectCache
+```
