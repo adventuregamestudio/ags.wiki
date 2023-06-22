@@ -19,6 +19,8 @@ This wiki is a Knowledge Base for this project. If you are looking for the user 
 
 * [[Script memory|Script memory]]
 
+* [Script objects and Dynamic objects](Script-objects-and-Dynamic-objects)
+
 * [[Script execution|Script execution]]
 
 * [[Script compilation|Script compilation]]
