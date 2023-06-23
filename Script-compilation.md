@@ -61,3 +61,7 @@ what source produced the runtime error.
 
 Linking is done at runtime in the Engine, so there's no link step after compiling
 scripts.
+
+## Links
+
+- disassembler for understanding the compiler tests in ags4 branch: https://github.com/fernewelten/agsdiss
