@@ -18,10 +18,7 @@ struct TwoPairs {
 
 managed struct ManagedStruct {
     TwoPairs tp;
-};
-
-managed struct ManagedStruct {
-    ManagedStruct *partner;
+    ManagedStruct* partner;
 };
 ```
 
