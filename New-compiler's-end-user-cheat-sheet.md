@@ -4,7 +4,7 @@ This is an end-user friendly reference of the new script compiler's features and
 
 ### Nested regular structs
 
-Both regular and managed structs can now contain nested *regular* structs:
+Both regular and managed structs can now contain nested regular or managed structs:
 
 ```
 struct Pair { 
@@ -18,6 +18,10 @@ struct TwoPairs {
 
 managed struct ManagedStruct {
     TwoPairs tp;
+};
+
+managed struct ManagedStruct {
+    ManagedStruct *partner;
 };
 ```
 
