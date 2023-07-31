@@ -2,7 +2,7 @@ This is an end-user friendly reference of the new script compiler's features and
 
 ## Structs
 
-### Nested regular structs
+### Nested structs
 
 Both regular and managed structs can now contain nested regular or managed structs:
 
