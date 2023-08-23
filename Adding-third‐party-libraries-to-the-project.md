@@ -30,11 +30,11 @@ Open a respective solution in the Visual Studio, open project's properties. Go t
 
 **Adding paths to the library and its headers**
 
-In Visual Studio open "Property Manager" window. Choose the project you need this library for. For any of the subfolders (Debug, Release etc) call a context menu and choose "Add New Project Property Sheet...". Give this sheet a name related to the library, and make sure that the Location to create the sheet file is set to "Solutions" in the AGS repository. Confirm the creation of a new file.
+In Visual Studio open "Property Manager" window. Choose the project you need this library for, call a context menu and choose "Add New Project Property Sheet...". Give this sheet a name related to the library, and make sure that the Location to create the sheet file is set to "Solutions" in the AGS repository. Confirm the creation of a new file.
 
 This will create a property sheet file (*.props), which you may edit either directly by hand, or from MSVS.
 
-Open it up by double clicking the created item in the "Property Manager". This will open a dialog similar to the project settings. This is where you need to add paths to library headers and compiled lib files. But the paths must not be explicit absolute paths (because these will be different for each user), instead you need to invent a "macro" name for them. For example, if your library is called LIBNAME, then the macro pointing to the headers would be LIBNAME_INCLUDE and macro pointing to the library files - LIBNAME_LIB.
+Open it up by double clicking the created item in the "Property Manager". This will open a dialog similar to the project settings. This is where you need to add paths to library headers and compiled lib files. But the paths must not be explicit absolute paths (because these will be different for each user), instead you need to invent a "macro" name for them. For example, if your library is called "LibName", then the macro pointing to the headers would be LIBNAME_INCLUDE and macro pointing to the library files - LIBNAME_LIB.
 
 Go to "C/C++ -> General", and in the field "Additional Include Directories" add the invented macro to the list of paths, like this:
 
