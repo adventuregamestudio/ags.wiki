@@ -77,9 +77,9 @@ In all cases, you are still obliged to define the respective `get_` and `set_` f
 
 ## Arrays
 
-### Multi-dimensional arrays
+### Multi-dimensional regular arrays
 
-You can have multi-dimensional *non-dynamic* arrays:
+You can have multi-dimensional regular arrays:
 
 You can declare `` or equivalently, ``. .
 
@@ -96,6 +96,64 @@ Accessing elements is done similarily to declaration, that is:
 int a[5, 3];
 int e11 = a[1, 1];
 int e23 = a[2][3];
+```
+
+### Multi-dimensional dynamic arrays
+
+Multi-dimensional dynamic arrays are also known as "jagged arrays". In these each element of all dimensions except last one is a pointer to another dynamic array, and elements of last dimension are values of the array's type.
+All sub-arrays must be created individually, but also may have a independent length.
+
+Jagged arrays must be declared with all dimension sizes undefined, like:
+```
+int dyn_arr[][][]; // a three-dimensional dynamic array
+```
+
+First you must create the "parent" array, then you may create sub-arrays for each of its elements. Each nesting level the sub-array has *one dimension less*. When you create actual arrays, only the *first* dimension must have a fixed size, and following dimensions still have undefined size:
+```
+int dyn_arr[][][];
+// create 3-dimensional array of size 10
+dyn_arr = new int[10][][];
+// for the 5th element of the first dimension,
+// create a 2-dimensional array of size 20
+dyn_arr[5] = new int[20][];
+// for the 6th element of the first dimension,
+// create a 2-dimensional array of size 25
+dyn_arr[6] = new int[25][];
+// for the 15th element of the 5th element,
+// create a 1-dimensional array of size 40
+dyn_arr[5][15] = new int[40];
+// finally we may access the actual integer values
+dyn_arr[5][15][35] = 100;
+```
+
+### Mixed arrays
+
+Currently supported are regular arrays of dynamic arrays. This is done by declaring array which have first dimensions of fixed size, and last of undefined size. The regular dimensions "end" at the last fixed-sized dimension.
+
+Following is a regular array of 10 dynamic arrays of int:
+```
+int mixed_array[10][];
+```
+
+Following is a regular multi-dimensional array, which contains pointers to multi-dimensional dynamic arrays:
+```
+int overcomplicated_array[10][20][][];
+```
+
+### Dynamic arrays of regular structs
+
+Dynamic arrays may now be used to store regular structs too, in addition to managed pointers:
+
+```
+struct Pair { 
+    int X, Y; 
+};
+
+Pair many_pairs[];
+
+many_pairs = new Pair[10];
+many_pairs[0].X = 50;
+many_pairs[0].Y = 60;
 ```
 
 ### Dynamic array's Length
