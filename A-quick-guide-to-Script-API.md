@@ -60,6 +60,10 @@ Optionally, the name may include a postfix `^X` where X is a number of function 
 
 Both are valid name variants. The benefit this postfix is granting is to be able to register more than one variant of a function with the same name but different number of arguments. This is useful when number of arguments has changed between API versions and you want to support both. Also this may come handy when (if) AGS Script will support function overriding.
 
+Variadic functions have a "100" added to the number of arguments. Having a "^10N" postfix means there's a N explicit arguments followed by a variable list, for example:
+* "Overlay::SetText^104"
+* "String::Format^101"
+
 For the struct attributes (properties) the name syntax also corresponds to general script rules:
 * "StructName::get_Attribute" - attribute's getter;
 * "StructName::set_Attribute" - attribute's setter;
