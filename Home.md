@@ -38,7 +38,7 @@ This wiki is a Knowledge Base for this project. If you are looking for the user 
 * [AGS Game Build process (3.5.*)](https://github.com/adventuregamestudio/ags/wiki/AGS-Game-Build-process-(3.5.*))
 
 
-### AGS 4 development discussion
+### Future development discussion
 
 * [[25/04/2020: Dev meeting summary | Dev-meeting-summary]]
 
