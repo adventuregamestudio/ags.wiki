@@ -96,6 +96,18 @@ int e11 = a[1, 1];
 int e23 = a[2][3];
 ```
 
+### Dynamic array's Length
+
+Dynamic arrays now have `Length` property that returns their length:
+
+```
+int arr[];
+
+arr = new int[10];
+
+int length = arr.Length;
+```
+
 ### Multi-dimensional dynamic arrays
 
 Multi-dimensional dynamic arrays are also known as "jagged arrays". In these each element of all dimensions except last one is a pointer to another dynamic array, and elements of last dimension are values of the array's type.
@@ -152,18 +164,6 @@ Pair many_pairs[];
 many_pairs = new Pair[10];
 many_pairs[0].X = 50;
 many_pairs[0].Y = 60;
-```
-
-### Dynamic array's Length
-
-Dynamic arrays now have `Length` property that returns their length:
-
-```
-int arr[];
-
-arr = new int[10];
-
-int length = arr.Length;
 ```
 
 
