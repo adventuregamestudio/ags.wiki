@@ -36,8 +36,6 @@ ManagedStruct obj;
 ```
 and compiler will guess that it's a pointer, as managed structs may only be used as pointers in script.
 
-**IMPORTANT:** Currently the big exception is import declarations. There's a internal issue in AGS script: the built-in script  are allowed and because of it you *must* declare imports of type or returning type with
-
 
 ### Implied `this` in struct functions
 
