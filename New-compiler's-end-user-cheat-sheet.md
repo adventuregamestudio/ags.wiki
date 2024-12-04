@@ -96,6 +96,16 @@ int e11 = a[1, 1];
 int e23 = a[2][3];
 ```
 
+### Empty dynamic arrays
+
+You can create zero-length dynamic arrays. This is done simply by specifying 0 length in the `new` statement:
+
+```
+int arr[] = new int[0];
+```
+
+The purpose of this is to be able to have an array which has nothing in it, but not deal with the "null" pointer at the same time.
+
 ### Dynamic array's Length
 
 Dynamic arrays now have `Length` property that returns their length:
