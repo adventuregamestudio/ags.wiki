@@ -62,14 +62,15 @@ You can now have *extender attributes*, that is - custom attributes attached to 
 
 Declaration examples:
 ```
-attribute int AttrEx1(this struct S);
-readonly attribute float AttrEx2(this struct S);
-attribute float StaticAttrEx(static struct S);
+attribute int AttrEx1(this T);
+readonly attribute float AttrEx2(this T);
+attribute float StaticAttrEx(static T);
 
-attribute float ArrayAttrEx1[](this struct S);
-readonly attribute float ArrayAttrEx2[](this struct S);
-attribute float StaticArrayAttrEx2[](static struct S);
+attribute float ArrayAttrEx1[](this T);
+readonly attribute float ArrayAttrEx2[](this T);
+attribute float StaticArrayAttrEx2[](static T);
 ```
+where `T` is the name of a struct.
 
 In all cases, you are still obliged to define the respective `get_` and `set_` functions with body (`geti_` and `seti_` for array attributes).
 
