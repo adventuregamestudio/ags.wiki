@@ -211,6 +211,26 @@ int Func2(int a) {    // defines Func2() and is below its first use (this used t
 
 You may still do forward declarations of a function, that is declare a function with `import` keyword before it is first used.
 
+### Named parameters
+
+When calling a function, you can pass parameters having their names explicitly specified. This may be advantageous for the clarity of code.
+
+For example:
+
+```
+import int Func(int param, float fparam, String str_param);
+
+void CallAnother() {
+    int result = Func(param: 10, fparam: 5.7, str_param = "text");
+}
+```
+
+There are following rules:
+* A function call must have either all passed parameters named, or none named. These two syntax styles cannot be mixed in the same function call.
+* If you pass parameters named, they may go in any order.
+* But, in any case, non-optional parameters (ones without default value) must be passed in the function call regardless of the syntax style used.
+* If you are calling a variadic function, and pass fixed parameters named, then you won't be able to pass variable parameters at all (because they don't have names!).
+
 ## Compile-time evaluations
 
 Compiler can now evaluate integer or float expressions at compile time whenever result is actually constant and can be calculated at compile time. This allows to use expressions where syntax normally requires a constant. For example:
