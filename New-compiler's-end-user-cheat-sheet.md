@@ -221,7 +221,7 @@ For example:
 import int Func(int param, float fparam, String str_param);
 
 void CallAnother() {
-    int result = Func(param: 10, fparam: 5.7, str_param = "text");
+    int result = Func(param: 10, fparam: 5.7, str_param: "text");
 }
 ```
 
