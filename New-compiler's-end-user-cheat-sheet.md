@@ -78,9 +78,7 @@ In all cases, you are still obliged to define the respective `get_` and `set_` f
 
 ### Multi-dimensional regular arrays
 
-You can have multi-dimensional regular arrays:
-
-You can declare `` or equivalently, ``. .
+You can have multi-dimensional regular arrays. There are two ways of declaring them, but other than having slightly different syntax these are fully equivalent:
 
 ```
 // Declare two-dimensional array of size 5x3
