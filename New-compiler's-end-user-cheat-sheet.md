@@ -297,6 +297,22 @@ default:
 
 ## Operators
 
+### Pointer type cast operator
+
+You can now cast pointers in both directions: from child type to parent type and from parent to child type, using operator `as`. For example:
+
+```
+Button* myButton;
+GUIControl* someControl = myButton as GUIControl;
+```
+
+```
+GUIControl* someControl;
+Button* aButton = someControl as Button;
+```
+
+In case of success this operator returns a valid pointer of requested type. On failure it returns `null`.
+
 ### Pre-Increment and pre-decrement operators
 
 Previously compiler supported only post-increment and -decrement: `x++` and `x--`;
