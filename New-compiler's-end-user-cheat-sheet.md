@@ -2,6 +2,51 @@ This is an end-user friendly reference of the new script compiler's features and
 
 ## Structs
 
+### Constructors
+
+Managed structs can have an constructor.
+
+* Constructor is defined as a member function of a managed struct that has name identical to the struct's name.
+* Constructor must return void.
+* Constructor can have any parameter list, just like a regular function.
+* Constructor cannot be *static* or *protected*
+* Constructor cannot be declared as an extender function.
+* Structs inherit constructors of their parent(s), but declaring their own constructor will completely "hide" parental one(s).
+
+Constructor is called automatically whenever there's a `new T` or `new T( <...> )` expression. Old-style new T without parameter list is still supported, but only if there's no constructor in T and neither its parent.
+
+Calling constructor function directly in script is forbidden.
+
+```
+managed struct Stx
+{
+    int Payload;
+    import void Stx(int payload);
+};
+
+void Stx::Stx(int payload)
+{
+    Payload = payload;
+}
+
+managed struct Sty
+{
+    short Payload;
+};
+
+function game_start()
+{
+    Stx *st1 = new Stx(7);      // okay
+    Stx *st2 = new Stx(7.0);    // syntax error, parameters don't match
+    Stx *st3 = new Stx();       // syntax error, parameter expected but not found
+    Stx *st4 = new Stx;         // syntax error, parameter list missing
+
+    Sty *st5 = new Sty();       // empty list is okay, nothing will be called
+    Sty *st6 = new Sty;         // okay
+    Sty *st7 = new Sty(4);      // syntax error, no constructor declared, so cannot pass parameters
+}
+```
+
 ### Nested structs
 
 Both regular and managed structs can now contain nested regular or managed structs:
