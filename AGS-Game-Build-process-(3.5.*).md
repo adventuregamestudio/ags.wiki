@@ -140,7 +140,7 @@ Any Prepared script | Preprocessor | Preprocessed script | `agscc`
 Any Preprocessed script | Compiler | Compiled script (bytecode) | `agscc`
 Compiled global script<br>Compiled modules<br>Compiled Dialog script | Write binary data | **game28.dta** | not needed in 3.6.X
 Compiled roomXXX script | Write binary data | **roomXXX.crm** | not needed in 3.6.X
-**Image files**<br>List of image files | Write bitmaps into sprite file | **acsprset.spr**
+**Image files**<br>List of sprites<br>and their import params | Write bitmaps into sprite file | **acsprset.spr**
 **acsprset.spr** | Parse, write index | **sprindex.dat** |
 **Game.agf**<br>**All roomXXX.crm**<br>**All asc** | Parse XML<br>Read room data<br>Parse asc<br>write | Any TRS |
 Any TRS | Parse, write binary data | **TRA** | `trac`
