@@ -83,7 +83,7 @@ Binary file contains main game data and some extras:
 * Compiled global and module scripts
 * Compiled dialog scripts
 
-## acsprset.spr and sprindex.dat
+### acsprset.spr and sprindex.dat
 
 These are direct copies from the project data.
 
